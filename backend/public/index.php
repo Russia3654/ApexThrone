@@ -50,6 +50,9 @@ $router->add('GET', '/menu', [$public, 'menu']);
 $router->add('GET', '/page', [$public,'page']);
 // User Registration API
 $router->add('POST', '/user/register', [$user_auth, 'register']);
+$router->add('POST', '/user/login', [$user_auth, 'login']);
+$router->add('GET', '/user/me', [$user_auth, 'me']);
+$router->add('POST', '/user/logout', [$user_auth, 'logout']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(new OriginCheck())->check()) {
     Response::error('Forbidden', 403);
