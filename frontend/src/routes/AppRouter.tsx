@@ -10,28 +10,36 @@ import NotFound from '../pages/public/NotFound';
 import Home from '../pages/public/Home';
 import Tournaments from '../pages/public/Tournaments';
 import AdminLogin from '../pages/private/admin/AdminLogin';
-import AdminRoot from './AdminRoot';
+import { AuthProvider } from '../context/AuthContext';
 import RequireAdmin from './RequireAdmin';
 import PageList from '../pages/private/admin/pages/PageList';
 import PageEditor from '../pages/private/admin/pages/PageEditor';
 import PageDelete from '../pages/private/admin/pages/PageDelete';
 import PageView from '../pages/private/admin/pages/PageView';
 import SubjectEditor from '../pages/private/admin/subjects/SubjectEditor';
+import PageContainer from '../components/layout/PageContainer';
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <PublicLayout />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'tournaments', element: <Tournaments /> },
-      { path: ':slug', element: <ContentPage /> },
-      { path: '*', element: <NotFound /> },
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        element: <PageContainer />,
+        children: [
+          { path: 'tournaments', element: <Tournaments /> },
+          { path: ':slug', element: <ContentPage /> },
+          { path: '*', element: <NotFound /> },
+        ],
+      },
     ],
   },
   {
     path: '/admin',
-    element: <AdminRoot />,
     children: [
       { path: 'login', element: <AdminLogin /> },
       {
@@ -62,9 +70,9 @@ const router = createBrowserRouter([
 ]);
 const AppRouter = () => {
   return (
-    <div>
+    <AuthProvider>
       <RouterProvider router={router} />
-    </div>
+    </AuthProvider>
   );
 };
 

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import AdminUserMenu from './AdminUserMenu';
+import BackLink from '../ui/Links/BackLink';
 
 type LinksType = {
   to: string;
@@ -43,7 +44,10 @@ const AdminLayout = () => {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-surface-2 bg-surface px-6 py-5">
           ApexThrone SuperAdmin Panel
-          <AdminUserMenu />
+          <div className="flex items-center gap-6">
+            <BackLink to="/">View site</BackLink>
+            <AdminUserMenu />
+          </div>
         </header>
         <main className="flex-1 p-6">
           <Outlet />

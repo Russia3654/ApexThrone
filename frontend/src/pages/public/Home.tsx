@@ -1,7 +1,24 @@
+import Hero from '../../components/ui/Home/Hero';
+import HowItWorks from '../../components/ui/Home/HowItWorks';
+import SectionTitle from '../../components/ui/Home/SectionTitle';
+import UpcomingTournaments from '../../components/ui/Home/UpcomingTournaments';
+import LinkButton from '../../components/ui/Links/LinkButton';
+
 export default function Home() {
   return (
-    <div>
-      <h1 className="text-gold">ApexThrone</h1>
+    <div className="space-y-24 pb-24">
+      <Hero />
+      <div className="mx-auto w-full max-w-6xl space-y-24 px-6">
+        <HowItWorks />
+        <UpcomingTournaments />
+        <section
+          aria-labelledby="cta-title"
+          className="cut-corners space-y-8 bg-gradient-to-r from-surface-2 via-surface to-surface-2 px-6 py-16 text-center"
+        >
+          <SectionTitle id="cta-title" eyebrow="Your move" title="Ready to" accent="compete?" />
+          <LinkButton to="/about">Learn about us</LinkButton>
+        </section>
+      </div>
     </div>
   );
 }
