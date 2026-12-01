@@ -10,6 +10,7 @@ use App\Controllers\AdminAuthController;
 use App\Controllers\PagesController;
 use App\Controllers\SubjectsController;
 use App\Controllers\PublicController;
+use App\Controllers\UserAuthController;
 use App\Core\OriginCheck;
 use App\Core\Response;
 
@@ -23,6 +24,7 @@ $auth = new AdminAuthController($config);
 $pages = new PagesController($config);
 $subjects = new SubjectsController($config);
 $public = new PublicController($config);
+$user_auth = new UserAuthController($config);
 
 // Health Check API
 $router->add('GET', '/health', [$health, 'status']);
@@ -46,6 +48,8 @@ $router->add('POST', '/admin/subject/delete', [$subjects, 'delete']);
 // Public API
 $router->add('GET', '/menu', [$public, 'menu']);
 $router->add('GET', '/page', [$public,'page']);
+// User Registration API
+$router->add('POST', '/user/register', [$user_auth, 'register']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(new OriginCheck())->check()) {
     Response::error('Forbidden', 403);
