@@ -8,3 +8,13 @@ VALUES
     ('Rules & FAQ', 'rules', 1, 1, 'published'),
     ('About', 'about', 2, 1, 'published'),
     ('Contact Us', 'contact', 3, 1, 'published');
+
+
+-- Game records
+INSERT INTO games (name, team_size)
+VALUES
+    ('Valorant', 5),
+    ('League of Legends', 5),
+    ('Counter-Strick 2', 5),
+    ('Dota 2', 5),
+    ('Fortnite', 4);
