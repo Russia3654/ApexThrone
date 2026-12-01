@@ -15,6 +15,6 @@ INSERT INTO games (name, team_size)
 VALUES
     ('Valorant', 5),
     ('League of Legends', 5),
-    ('Counter-Strick 2', 5),
+    ('Counter-Strike 2', 5),
     ('Dota 2', 5),
     ('Fortnite', 4);
