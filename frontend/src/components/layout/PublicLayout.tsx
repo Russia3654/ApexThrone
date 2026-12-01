@@ -1,14 +1,16 @@
 import { Outlet } from 'react-router-dom';
 import { useMenu } from '../../hooks/useMenu';
+import { useAccountLink } from '../../hooks/useAccountLink';
 import PublicFooter from './PublicFooter';
 import PublicNavbar from './PublicNavbar';
 
 export default function PublicLayout() {
   const { links, status } = useMenu();
+  const account = useAccountLink();
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">
-      <PublicNavbar links={links} />
+      <PublicNavbar links={links} account={account} />
       {status === 'loading' && (
         <p role="status" className="sr-only">
           Loading menu

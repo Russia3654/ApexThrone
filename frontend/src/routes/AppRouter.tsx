@@ -10,7 +10,7 @@ import NotFound from '../pages/public/NotFound';
 import Home from '../pages/public/Home';
 import Tournaments from '../pages/public/Tournaments';
 import AdminLogin from '../pages/private/admin/AdminLogin';
-import AdminRoot from './AdminRoot';
+import { AuthProvider } from '../context/AuthContext';
 import RequireAdmin from './RequireAdmin';
 import PageList from '../pages/private/admin/pages/PageList';
 import PageEditor from '../pages/private/admin/pages/PageEditor';
@@ -31,7 +31,6 @@ const router = createBrowserRouter([
   },
   {
     path: '/admin',
-    element: <AdminRoot />,
     children: [
       { path: 'login', element: <AdminLogin /> },
       {
@@ -62,9 +61,9 @@ const router = createBrowserRouter([
 ]);
 const AppRouter = () => {
   return (
-    <div>
+    <AuthProvider>
       <RouterProvider router={router} />
-    </div>
+    </AuthProvider>
   );
 };
 

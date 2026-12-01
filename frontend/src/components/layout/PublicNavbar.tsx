@@ -11,9 +11,10 @@ const ACTIVE_CLASS = 'text-gold';
 
 type PublicNavbarProps = {
   links: NavItem[];
+  account: NavItem;
 };
 
-export default function PublicNavbar({ links }: PublicNavbarProps) {
+export default function PublicNavbar({ links, account }: PublicNavbarProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const half = Math.ceil(links.length / 2);
@@ -86,7 +87,7 @@ export default function PublicNavbar({ links }: PublicNavbarProps) {
             </li>
           ))}
           <li className="whitespace-nowrap">
-            <LinkButton to="/login">Sign in</LinkButton>
+            <LinkButton to={account.to}>{account.label}</LinkButton>
           </li>
         </ul>
       </nav>
