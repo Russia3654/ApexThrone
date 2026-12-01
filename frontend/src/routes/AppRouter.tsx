@@ -17,16 +17,25 @@ import PageEditor from '../pages/private/admin/pages/PageEditor';
 import PageDelete from '../pages/private/admin/pages/PageDelete';
 import PageView from '../pages/private/admin/pages/PageView';
 import SubjectEditor from '../pages/private/admin/subjects/SubjectEditor';
+import PageContainer from '../components/layout/PageContainer';
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <PublicLayout />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'tournaments', element: <Tournaments /> },
-      { path: ':slug', element: <ContentPage /> },
-      { path: '*', element: <NotFound /> },
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        element: <PageContainer />,
+        children: [
+          { path: 'tournaments', element: <Tournaments /> },
+          { path: ':slug', element: <ContentPage /> },
+          { path: '*', element: <NotFound /> },
+        ],
+      },
     ],
   },
   {

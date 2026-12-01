@@ -21,7 +21,7 @@ export default function PublicLayout() {
           The menu could not be loaded. Please reload the page.
         </p>
       )}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
+      <main className="w-full flex-1">
         <Outlet />
       </main>
       <PublicFooter links={links} />
