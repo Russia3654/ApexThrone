@@ -7,6 +7,7 @@ type ButtonProps = {
   variant?: ButtonVariant;
   disabled?: boolean;
   onClick?: () => void;
+  label?: string;
 };
 const Button = ({
   type = 'button',
@@ -14,6 +15,7 @@ const Button = ({
   variant = 'primary',
   onClick,
   disabled,
+  label,
 }: ButtonProps) => {
   return (
     <button
@@ -21,6 +23,7 @@ const Button = ({
       className={`${BASE} ${VARIANTS[variant]} disabled:opacity-60`}
       onClick={onClick}
       disabled={disabled}
+      aria-label={label}
     >
       {children}
     </button>

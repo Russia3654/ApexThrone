@@ -17,6 +17,7 @@ const links: LinksType[] = [
   { to: '/admin', label: 'Menu', end: true },
   { to: '/admin/subjects', label: 'Subjects', end: false },
   { to: '/admin/pages', label: 'Pages', end: false },
+  { to: '/admin/teams', label: 'Teams', end: false },
 ];
 
 const AdminLayout = () => {

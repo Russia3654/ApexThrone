@@ -18,6 +18,12 @@ import PageDelete from '../pages/private/admin/pages/PageDelete';
 import PageView from '../pages/private/admin/pages/PageView';
 import SubjectEditor from '../pages/private/admin/subjects/SubjectEditor';
 import PageContainer from '../components/layout/PageContainer';
+import { UserAuthProvider } from '../context/UserAuthContext';
+import Login from '../pages/public/Login';
+import Register from '../pages/public/Register';
+import Dashboard from '../pages/private/Dashboard';
+import RequireUser from './RequireUser';
+import AdminTeams from '../pages/private/admin/teams/AdminTeams';
 
 const router = createBrowserRouter([
   {
@@ -33,6 +39,9 @@ const router = createBrowserRouter([
         children: [
           { path: 'tournaments', element: <Tournaments /> },
           { path: ':slug', element: <ContentPage /> },
+          { path: 'login', element: <Login /> },
+          { path: 'register', element: <Register /> },
+          { element: <RequireUser />, children: [{ path: 'dashboard', element: <Dashboard /> }] },
           { path: '*', element: <NotFound /> },
         ],
       },
@@ -61,6 +70,8 @@ const router = createBrowserRouter([
               { path: 'pages/:id/edit', element: <PageEditor /> },
               { path: 'pages/:id', element: <PageView /> },
               { path: 'pages/:id/delete', element: <PageDelete /> },
+              // teams route
+              { path: 'teams', element: <AdminTeams /> },
             ],
           },
         ],
@@ -71,7 +82,9 @@ const router = createBrowserRouter([
 const AppRouter = () => {
   return (
     <AuthProvider>
-      <RouterProvider router={router} />
+      <UserAuthProvider>
+        <RouterProvider router={router} />
+      </UserAuthProvider>
     </AuthProvider>
   );
 };

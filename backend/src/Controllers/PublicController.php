@@ -66,4 +66,16 @@ final class PublicController
             'subpages' => $subpages,
         ]]);
     }
+
+    public function games(): void 
+    {
+        $mysqli = (new Database($this->config))->connection();
+        $query_search = $mysqli->query("SELECT ID as id, name, team_size FROM games ORDER BY `name`");
+        $rows = $query_search->fetch_all(MYSQLI_ASSOC);
+        foreach ($rows as $i => $value) {
+            $rows[$i]['id'] = (int) $value['id'];
+            $rows[$i]['team_size'] = (int) $value['team_size'];
+        }
+        Response::json(['games' => $rows]);
+    }
 }
