@@ -23,6 +23,7 @@ import Login from '../pages/public/Login';
 import Register from '../pages/public/Register';
 import Dashboard from '../pages/private/Dashboard';
 import RequireUser from './RequireUser';
+import AdminTeams from '../pages/private/admin/teams/AdminTeams';
 
 const router = createBrowserRouter([
   {
@@ -69,6 +70,8 @@ const router = createBrowserRouter([
               { path: 'pages/:id/edit', element: <PageEditor /> },
               { path: 'pages/:id', element: <PageView /> },
               { path: 'pages/:id/delete', element: <PageDelete /> },
+              // teams route
+              { path: 'teams', element: <AdminTeams /> },
             ],
           },
         ],

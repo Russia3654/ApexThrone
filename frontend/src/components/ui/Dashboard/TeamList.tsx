@@ -23,7 +23,7 @@ export default function TeamList({ state }: { state: MyTeamsState }) {
     <ul className="grid gap-4 sm:grid-cols-2">
       {state.teams.map((team) => (
         <li key={team.id} className="border border-surface-2 bg-surface p-4">
-          <h3 className="font-display text-xl font-bold text-gold">{team.name}</h3>
+          <h3 className="font-display text-xl font-bold normal-case text-gold">{team.name}</h3>
           <p className="text-sm text-ink-muted">
             {`${team.game_name}, ${team.team_size} players, you are ${team.role}`}
           </p>
