@@ -35,7 +35,7 @@ final class TeamsController
             strlen($name) > 50 || trim($name) !== $name ||
             !is_int($gameID) || $gameID < 1
         ) {
-            Response::error('Invalid data', 404);
+            Response::error('Invalid data', 400);
             return;
         }
 
