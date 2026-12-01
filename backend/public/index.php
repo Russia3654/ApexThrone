@@ -59,6 +59,8 @@ $router->add('POST', '/user/logout', [$user_auth, 'logout']);
 // Team API
 $router->add('POST', '/user/teams', [$teams, 'create']);
 $router->add('GET', '/user/teams', [$teams, 'mine']);
+$router->add('GET', '/admin/teams', [$teams, 'adminList']);
+$router->add('POST', '/admin/team/status', [$teams, 'setStatus']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(new OriginCheck())->check()) {
     Response::error('Forbidden', 403);
