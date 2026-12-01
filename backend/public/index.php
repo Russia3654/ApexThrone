@@ -48,6 +48,8 @@ $router->add('POST', '/admin/subject/delete', [$subjects, 'delete']);
 // Public API
 $router->add('GET', '/menu', [$public, 'menu']);
 $router->add('GET', '/page', [$public,'page']);
+$router->add('GET', '/games', [$public, 'games']);
+
 // User Registration API
 $router->add('POST', '/user/register', [$user_auth, 'register']);
 $router->add('POST', '/user/login', [$user_auth, 'login']);
