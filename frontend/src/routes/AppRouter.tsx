@@ -21,6 +21,7 @@ import PageContainer from '../components/layout/PageContainer';
 import { UserAuthProvider } from '../context/UserAuthContext';
 import Login from '../pages/public/Login';
 import Register from '../pages/public/Register';
+import Invite from '../pages/public/Invite';
 import Dashboard from '../pages/private/Dashboard';
 import RequireUser from './RequireUser';
 import AdminTeams from '../pages/private/admin/teams/AdminTeams';
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
           { path: ':slug', element: <ContentPage /> },
           { path: 'login', element: <Login /> },
           { path: 'register', element: <Register /> },
+          { path: 'invite/:token', element: <Invite /> },
           { element: <RequireUser />, children: [{ path: 'dashboard', element: <Dashboard /> }] },
           { path: '*', element: <NotFound /> },
         ],

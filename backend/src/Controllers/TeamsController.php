@@ -9,6 +9,7 @@ use App\Core\UserGuard;
 use App\Core\Config;
 use App\Core\Database;
 use App\Core\Response;
+use App\Core\TeamMembers;
 
 final class TeamsController
 {
@@ -57,7 +58,7 @@ final class TeamsController
             $query_insert->bind_param('sii', $name, $gameID, $userID);
             $query_insert->execute();
             $teamID = $mysqli->insert_id;
-            $this->addMember($mysqli, $teamID, $userID, $ownerRole);
+            TeamMembers::add($mysqli, $teamID, $userID, $ownerRole);
             $mysqli->commit();
         } catch (\mysqli_sql_exception $e) {
             $mysqli->rollback();
@@ -147,13 +148,6 @@ final class TeamsController
             'name'   => $team['name'],
             'status' => $status
         ]]);
-    }
-
-    private function addMember(\mysqli $mysqli, int $teamID, int $userID, string $role): void
-    {
-        $query_insert = $mysqli->prepare("INSERT INTO team_members(team_ID, user_ID, role) VALUES (?, ?, ?)");
-        $query_insert->bind_param('iis', $teamID, $userID, $role);
-        $query_insert->execute();
     }
 
     private function readId(): ?int
