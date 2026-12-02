@@ -68,11 +68,17 @@ request '' GET /games
 game_id=$(grep -Eo '"id":[0-9]+' "$body" | head -1 | cut -d: -f2)
 request '' POST /user/register "$(creds "$cap_name")"
 if [ "$code" = 429 ]; then echo 'FAIL - register limit still active: run the clean-up lines in the header'; exit 1; fi
+check 'setup: the captain registered' "$(status_is 201)"
 request '' POST /user/register "$(creds "$join_name")"
+check 'setup: the joiner registered' "$(status_is 201)"
 request '' POST /user/register "$(creds "$out_name")"
+check 'setup: the outsider registered' "$(status_is 201)"
 request "$captain" POST /user/login "$(creds "$cap_name")"
+check 'setup: the captain logged in' "$(status_is 200)"
 request "$joiner" POST /user/login "$(creds "$join_name")"
+check 'setup: the joiner logged in' "$(status_is 200)"
 request "$outsider" POST /user/login "$(creds "$out_name")"
+check 'setup: the outsider logged in' "$(status_is 200)"
 request "$captain" POST /user/teams "{\"name\":\"$team_name\",\"game_ID\":${game_id:-1}}"
 check 'setup: the captain created a team' "$(status_is 201)"
 team_id=$(grep -Eo '"id":[0-9]+' "$body" | head -1 | cut -d: -f2)
