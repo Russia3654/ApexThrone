@@ -90,7 +90,14 @@ Conventions: PHP 8.3 with `declare(strict_types=1)`. Namespace `App\...` maps to
 
 ## Roadmap
 
-1 Setup and tooling, 2 Types and mock data, 3 API layer, 4 UI components, 5 Layouts, 6 Routing and mock AuthContext, 7 Public pages, 8 Auth pages, 9 User dashboard, 10 Admin dashboard, 11+ Backend.
+Frontend: 1 Setup and tooling, 2 Types and mock data, 3 API layer, 4 UI components, 5 Layouts, 6 Routing and mock AuthContext, 7 Public pages, 8 Auth pages, 9 User dashboard, 10 Admin dashboard, 11+ Backend (all done except what is listed below).
+
+Remaining plan (submission 9 Dec 2026, defense after; dates are targets):
+- 2 Dec: polish (admin summary page, rename "Menu" to "Dashboard", user dashboard layout, empty states), real content through the admin CMS (About, Rules & FAQ, Contact), srv01 test-row cleanup, written approval request to the professor.
+- 3-5 Dec, phase 7 core tournaments: `005_tournaments.sql`, admin CRUD, public tournaments list and page (no blank page), team registration, upcoming tournaments on Home. 5 Dec checkpoint.
+- After the checkpoint, only if on time, ONE of: (a) matches with the shared-player warning, (b) users and admins management (minimal list). Cheap extras: return to the invite after login, logo optimization.
+- 6 Dec evening: feature freeze. Then README (with "future improvements"), `database.sql`, blueprint, screenshots, PowerPoint, defense practice, ZIP check.
+- Cut on purpose (README "future improvements"): join requests, image uploads, search (hide the dead navbar Search link), rejection reasons, ban system, teams public page. Cut order if behind: join requests, image uploads, search, simplified tournaments (matches first).
 
 ## Current status
 
@@ -106,5 +113,6 @@ Conventions: PHP 8.3 with `declare(strict_types=1)`. Namespace `App\...` maps to
 - `phase/page-parents` was merged into `phase/frontend-api`, and `master` gets both with phase 5. After that merge, run `smoke.sh ... server` and `pages.sh`, `subjects.sh`, `public.sh` against srv01.
 - Phase 5 is merged to `master` and deployed. Polish done (branch `feat/home-and-navigation`): Home page (hero, how it works, call to action), "Back to site" and "View site" links, and the navbar button shows "Dashboard" for a logged-in admin, otherwise "Sign in" to `/admin/login`. `AuthProvider` now wraps the whole router (`useAccountLink`), so public pages also call `/admin/me`. 119 frontend tests.
 - Phase 6 teams core done (branch `phase/teams`): `004_teams.sql` (applied on srv01, 15 of 15 SQL checks pass there) and the 5 games in `seed.sql`; team user API (`POST /user/register`, `/user/login`, `/user/logout`, `GET /user/me`, own `user_id` session keys, `UserGuard`, register and login rate limits); `GET /games` (public); `POST /user/teams` (creates the team and its captain in one transaction), `GET /user/teams`; admin `GET /admin/teams`, `POST /admin/team/status?id=` (approved or rejected, reversible). Frontend: `/register`, `/login` (links to the admin login), `/dashboard` (my teams, create team), `/admin/teams` (approve, reject with a confirmation step), `UserAuthProvider` next to `AuthProvider`, "Sign in" points to `/login`. 199 frontend tests; backend scripts `users.sh`, `teams.sh`, `admin_teams.sh` pass on the laptop.
-- Next: after the merge, run the three new scripts against srv01 (`CALL_DELAY=0.3`). Then invitations (droppable after 3 Dec noon), then phase 7 tournaments (`005_tournaments.sql`, 5 Dec checkpoint), feature freeze 6 Dec evening. Postponed on purpose (README, future improvements): rejection reasons, ban system, join requests.
+- Phase 6 is merged and verified on srv01 (`users.sh`, `teams.sh`, `admin_teams.sh`, `smoke.sh ... server` pass). Invitations done (merged, `invitations.sh` passes on srv01, no new migration): the captain of an approved team creates a one-use link (`POST /user/invitations`, random token, only its SHA-256 hash stored, valid 7 days), `GET /invitations?token=` is the public preview, `POST /user/invitations/accept` joins. One function, `TeamMembers::add` in `src/Core`, adds every member and enforces the game's team size under a row lock; invitation controller is `InvitationsController`. Frontend: invite form on approved teams for the captain, `/invite/:token` page. 218 frontend tests. Known limit: after signing in the invitee must open the link again.
+- Next: phase 7 tournaments (`005_tournaments.sql`, 5 Dec checkpoint), feature freeze 6 Dec evening. Postponed on purpose (README, future improvements): rejection reasons, ban system, join requests.
 - Still to do on the frontend: upcoming tournaments on Home (phase 7), logo image optimization. The Home "how it works" text describes team and tournament features: adjust it at feature freeze if they are cut.

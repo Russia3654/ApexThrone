@@ -1,14 +1,14 @@
-import logo from '../../../assets/ApexThrone.png';
 import LinkButton from '../Links/LinkButton';
-
-const GLOW =
-  'bg-[radial-gradient(ellipse_at_top,rgba(232,184,74,0.22),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(230,57,70,0.2),transparent_55%)]';
+import heroBg from '../../../assets/hero-bg.svg';
 
 export default function Hero() {
   return (
     <section className="relative flex min-h-[75vh] flex-col items-center justify-center gap-6 bg-surface px-6 py-16 text-center">
-      <div aria-hidden="true" className={`absolute inset-0 ${GLOW}`} />
-      <img src={logo} alt="" className="relative h-32 w-auto md:h-44" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      />
       <p className="relative font-display text-sm font-bold uppercase tracking-[0.4em] text-cyan">
         University esports
       </p>
