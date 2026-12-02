@@ -13,7 +13,7 @@ const SubjectList = () => {
     <div className="space-y-6">
       <PageHeader
         title="Subjects"
-        backLink={{ to: '/admin', label: 'Back to Admin Menu' }}
+        backLink={{ to: '/admin', label: 'Back to Dashboard' }}
         actions={<LinkButton to="/admin/subjects/SubjectNew">Add Subject</LinkButton>}
       />
       {state.status === 'loading' && <p role="status">Loading subjects...</p>}

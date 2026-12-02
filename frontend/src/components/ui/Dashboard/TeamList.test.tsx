@@ -26,7 +26,11 @@ test('announces an error', () => {
 test('has an empty state', () => {
   render(<TeamList state={{ status: 'ready', teams: [] }} />);
 
-  expect(screen.getByText('You are not in a team yet.')).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      'You are not in a team yet. Create one, or ask your captain for an invite link.',
+    ),
+  ).toBeInTheDocument();
 });
 
 test('shows each team with its game, role and status', () => {

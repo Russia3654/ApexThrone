@@ -14,7 +14,7 @@ const inactiveClassName = 'text-ink-muted hover:bg-surface-2 hover:text-ink';
 const activeClassName = 'border-l-2 border-gold bg-surface-2 text-gold';
 
 const links: LinksType[] = [
-  { to: '/admin', label: 'Menu', end: true },
+  { to: '/admin', label: 'Dashboard', end: true },
   { to: '/admin/subjects', label: 'Subjects', end: false },
   { to: '/admin/pages', label: 'Pages', end: false },
   { to: '/admin/teams', label: 'Teams', end: false },

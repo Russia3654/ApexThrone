@@ -18,7 +18,11 @@ export default function TeamList({ state }: { state: MyTeamsState }) {
     );
   }
   if (state.teams.length === 0) {
-    return <p className="text-ink-muted">You are not in a team yet.</p>;
+    return (
+      <p className="text-ink-muted">
+        You are not in a team yet. Create one, or ask your captain for an invite link.
+      </p>
+    );
   }
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
