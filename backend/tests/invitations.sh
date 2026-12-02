@@ -76,7 +76,7 @@ request "$outsider" POST /user/login "$(creds "$out_name")"
 request "$captain" POST /user/teams "{\"name\":\"$team_name\",\"game_ID\":${game_id:-1}}"
 check 'setup: the captain created a team' "$(status_is 201)"
 team_id=$(grep -Eo '"id":[0-9]+' "$body" | head -1 | cut -d: -f2)
-if [ -z "$team_id" ]; then echo 'FAIL - setup failed, stopping'; exit 1; fi
+if [ -z "$team_id" ]; then echo "FAIL - setup failed, stopping (status $code, answer: $(cat "$body"))"; exit 1; fi
 
 # ---- 2. a team that is not approved cannot invite
 invite "$captain" "$team_id" Friend
