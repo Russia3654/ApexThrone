@@ -1,5 +1,6 @@
 import { MyTeamsState } from '../../../hooks/useMyTeams';
 import { TEAM_STATUS_LABELS } from '../../../utils/teamStatus';
+import InviteForm from '../Forms/InviteForm';
 
 export default function TeamList({ state }: { state: MyTeamsState }) {
   if (state.status === 'loading') {
@@ -28,6 +29,7 @@ export default function TeamList({ state }: { state: MyTeamsState }) {
             {`${team.game_name}, ${team.team_size} players, you are ${team.role}`}
           </p>
           <p className="text-sm">{TEAM_STATUS_LABELS[team.status]}</p>
+          {team.role === 'captain' && team.status === 'approved' && <InviteForm teamID={team.id} />}
         </li>
       ))}
     </ul>

@@ -12,6 +12,7 @@ use App\Controllers\SubjectsController;
 use App\Controllers\PublicController;
 use App\Controllers\UserAuthController;
 use App\Controllers\TeamsController;
+use App\Controllers\InvitationsController;
 use App\Core\OriginCheck;
 use App\Core\Response;
 
@@ -27,6 +28,7 @@ $subjects = new SubjectsController($config);
 $public = new PublicController($config);
 $user_auth = new UserAuthController($config);
 $teams = new TeamsController($config);
+$invitations = new InvitationsController($config);
 
 // Health Check API
 $router->add('GET', '/health', [$health, 'status']);
@@ -61,6 +63,11 @@ $router->add('POST', '/user/teams', [$teams, 'create']);
 $router->add('GET', '/user/teams', [$teams, 'mine']);
 $router->add('GET', '/admin/teams', [$teams, 'adminList']);
 $router->add('POST', '/admin/team/status', [$teams, 'setStatus']);
+// Invitation API
+$router->add('GET', '/invitations', [$invitations, 'show']);
+$router->add('POST', '/user/invitations', [$invitations, 'create']);
+$router->add('POST', '/user/invitations/accept', [$invitations, 'accept']);
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(new OriginCheck())->check()) {
     Response::error('Forbidden', 403);
