@@ -72,6 +72,9 @@ $router->add('POST', '/user/invitations/accept', [$invitations, 'accept']);
 // Tournament API
 $router->add('POST', '/admin/tournaments', [$tournaments, 'create']);
 $router->add('GET', '/admin/tournaments', [$tournaments, 'adminList']);
+$router->add('GET', '/admin/tournament', [$tournaments, 'get']);
+$router->add('POST', '/admin/tournament/update', [$tournaments, 'update']);
+$router->add('POST', '/admin/tournament/delete', [$tournaments, 'delete']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(new OriginCheck())->check()) {
     Response::error('Forbidden', 403);
