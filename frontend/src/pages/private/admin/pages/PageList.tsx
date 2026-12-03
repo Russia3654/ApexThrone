@@ -14,7 +14,7 @@ export default function PageList() {
     <div className="space-y-6">
       <PageHeader
         title="Pages"
-        backLink={{ to: '/admin', label: 'Back to Admin Menu' }}
+        backLink={{ to: '/admin', label: 'Back to Dashboard' }}
         actions={<LinkButton to="/admin/pages/new">Add Subpage</LinkButton>}
       />
       {state.status === 'loading' && <p role="status">Loading pages...</p>}

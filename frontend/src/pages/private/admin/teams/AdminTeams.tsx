@@ -10,7 +10,7 @@ export default function AdminTeams() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Teams" backLink={{ to: '/admin', label: 'Back to Admin Menu' }} />
+      <PageHeader title="Teams" backLink={{ to: '/admin', label: 'Back to Dashboard' }} />
       {actionError && (
         <p role="alert" className="text-crimson">
           {actionError}

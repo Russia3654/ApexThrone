@@ -51,11 +51,6 @@ export default function PublicNavbar({ links, account }: PublicNavbarProps) {
               Menu
             </button>
           </li>
-          <li className="hidden md:block">
-            <button type="button" disabled aria-label="Search (coming soon)">
-              Search
-            </button>
-          </li>
           {links.slice(0, half).map((link) => (
             <li key={link.to} className="hidden md:block">
               <NavLink
