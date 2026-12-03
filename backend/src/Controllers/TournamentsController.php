@@ -123,7 +123,7 @@ final class TournamentsController
             return;
         }
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->prepare('SELECT ID FROM tournaments WHERE ID = ?');
+        $query_search = $mysqli->prepare('SELECT ID, game_ID FROM tournaments WHERE ID = ?');
         $query_search->bind_param('i', $id);
         $query_search->execute();
         $tournament = $query_search->get_result()->fetch_assoc();
@@ -141,6 +141,18 @@ final class TournamentsController
             return;
         }
 
+        $query_search = $mysqli->prepare('SELECT COUNT(*) AS total FROM tournament_registrations WHERE tournament_ID = ?');
+        $query_search->bind_param('i', $id);
+        $query_search->execute();
+        $count = $query_search->get_result()->fetch_assoc();
+        if ($input['max_teams'] < (int) $count['total']) {
+            Response::error('Fewer places than registered teams', 409);
+            return;
+        }
+        if ($input['game_ID'] !== (int) $tournament['game_ID'] && (int) $count['total'] > 0) {
+            Response::error('Game cannot change while teams are registered', 409);
+            return;
+        }
         $query_update = $mysqli->prepare('UPDATE tournaments SET name=?, game_ID=?, description=?, start_date=?, max_teams=?, status=? WHERE ID=?');
         $query_update->bind_param(
             'sissisi',
