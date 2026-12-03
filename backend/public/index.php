@@ -55,6 +55,8 @@ $router->add('POST', '/admin/subject/delete', [$subjects, 'delete']);
 $router->add('GET', '/menu', [$public, 'menu']);
 $router->add('GET', '/page', [$public,'page']);
 $router->add('GET', '/games', [$public, 'games']);
+$router->add('GET', '/tournaments', [$public, 'tournaments']);
+$router->add('GET', '/tournament', [$public, 'tournament']);
 // User Registration API
 $router->add('POST', '/user/register', [$user_auth, 'register']);
 $router->add('POST', '/user/login', [$user_auth, 'login']);
