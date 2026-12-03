@@ -13,6 +13,8 @@ use App\Controllers\PublicController;
 use App\Controllers\UserAuthController;
 use App\Controllers\TeamsController;
 use App\Controllers\InvitationsController;
+use App\Controllers\TournamentsController;
+use App\Controllers\TournamentRegistrationsController;
 use App\Core\OriginCheck;
 use App\Core\Response;
 
@@ -29,6 +31,8 @@ $public = new PublicController($config);
 $user_auth = new UserAuthController($config);
 $teams = new TeamsController($config);
 $invitations = new InvitationsController($config);
+$tournaments = new TournamentsController($config);
+$registrations = new TournamentRegistrationsController($config);
 
 // Health Check API
 $router->add('GET', '/health', [$health, 'status']);
@@ -53,6 +57,8 @@ $router->add('POST', '/admin/subject/delete', [$subjects, 'delete']);
 $router->add('GET', '/menu', [$public, 'menu']);
 $router->add('GET', '/page', [$public,'page']);
 $router->add('GET', '/games', [$public, 'games']);
+$router->add('GET', '/tournaments', [$public, 'tournaments']);
+$router->add('GET', '/tournament', [$public, 'tournament']);
 // User Registration API
 $router->add('POST', '/user/register', [$user_auth, 'register']);
 $router->add('POST', '/user/login', [$user_auth, 'login']);
@@ -67,7 +73,14 @@ $router->add('POST', '/admin/team/status', [$teams, 'setStatus']);
 $router->add('GET', '/invitations', [$invitations, 'show']);
 $router->add('POST', '/user/invitations', [$invitations, 'create']);
 $router->add('POST', '/user/invitations/accept', [$invitations, 'accept']);
-
+// Tournament API
+$router->add('POST', '/admin/tournaments', [$tournaments, 'create']);
+$router->add('GET', '/admin/tournaments', [$tournaments, 'adminList']);
+$router->add('GET', '/admin/tournament', [$tournaments, 'get']);
+$router->add('POST', '/admin/tournament/update', [$tournaments, 'update']);
+$router->add('POST', '/admin/tournament/delete', [$tournaments, 'delete']);
+// Tournament Registration API
+$router->add('POST', '/user/tournament/register', [$registrations, 'register']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !(new OriginCheck())->check()) {
     Response::error('Forbidden', 403);

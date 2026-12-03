@@ -67,7 +67,7 @@ final class PublicController
         ]]);
     }
 
-    public function games(): void 
+    public function games(): void
     {
         $mysqli = (new Database($this->config))->connection();
         $query_search = $mysqli->query("SELECT ID as id, name, team_size FROM games ORDER BY `name`");
@@ -77,5 +77,54 @@ final class PublicController
             $rows[$i]['team_size'] = (int) $value['team_size'];
         }
         Response::json(['games' => $rows]);
+    }
+
+    public function tournaments(): void
+    {
+        $mysqli = (new Database($this->config))->connection();
+        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' ORDER BY t.start_date ASC");
+        $rows = $query_search->fetch_all(MYSQLI_ASSOC);
+        foreach ($rows as $i => $value) {
+            $rows[$i]['id'] = (int) $value['id'];
+            $rows[$i]['max_teams'] = (int) $value['max_teams'];
+            $rows[$i]['registered_count'] = (int) $value['registered_count'];
+        }
+        Response::json(['tournaments' => $rows]);
+    }
+
+    public function tournament(): void
+    {
+        $id = $this->readId();
+        if ($id === null) {
+            return;
+        }
+
+        $mysqli = (new Database($this->config))->connection();
+        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name, t.game_ID, t.description, t.start_date, t.max_teams, g.name AS game_name, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.ID = ? AND t.status = 'published'");
+        $query_search->bind_param('i', $id);
+        $query_search->execute();
+        $tournament = $query_search->get_result()->fetch_assoc();
+        if ($tournament === null) {
+            Response::error('Tournament not found', 404);
+            return;
+        }
+
+        $tournament['id'] = (int) $tournament['id'];
+        $tournament['game_ID'] = (int) $tournament['game_ID'];
+        $tournament['max_teams'] = (int) $tournament['max_teams'];
+        $tournament['registered_count'] = (int) $tournament['registered_count'];
+
+
+        Response::json(['tournament' => $tournament]);
+    }
+
+    private function readId(): ?int
+    {
+        $id = $_GET['id'] ?? null;
+        if (filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+            Response::error('Invalid id', 400);
+            return null;
+        }
+        return (int) $id;
     }
 }
