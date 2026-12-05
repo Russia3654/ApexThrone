@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { useUserForm } from '../../../hooks/useUserForm';
 import { splitAccent } from '../../../utils/splitAccent';
 import Button from '../Buttons/Button';
+import ErrorBanner from '../Dashboard/ErrorBanner';
 import AuthShell from './AuthShell';
 import TextField from './TextField';
 
@@ -32,12 +33,8 @@ export default function CredentialsForm({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="cut-corners relative mx-auto flex w-full max-w-md flex-col gap-4 overflow-hidden bg-surface p-8 shadow-2xl"
+        className="flex w-full max-w-sm flex-col gap-4"
       >
-        <div
-          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold to-crimson"
-          aria-hidden
-        />
         <div>
           <h1 className="font-display text-3xl font-bold uppercase tracking-widest">
             {start && `${start} `}
@@ -74,11 +71,7 @@ export default function CredentialsForm({
           value={values.password}
           onChange={handleChange}
         />
-        {error && (
-          <p role="alert" className="text-sm text-crimson">
-            {error}
-          </p>
-        )}
+        {error && <ErrorBanner message={error} />}
         <Button type="submit" disabled={submitting} fullWidth>
           {submitting ? 'Sending...' : submitLabel}
         </Button>
