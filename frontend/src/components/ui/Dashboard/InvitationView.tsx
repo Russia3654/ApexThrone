@@ -1,5 +1,5 @@
 import { InvitationState } from '../../../hooks/useInvitation';
-import { gameBanner } from '../../../utils/gameBanner';
+import { gameBanner, gamePhoto } from '../../../utils/gameBanner';
 import Button from '../Buttons/Button';
 import StateMessage from '../Content/StateMessage';
 import LinkButton from '../Links/LinkButton';
@@ -38,22 +38,29 @@ export default function InvitationView({
     return <p role="status">{`You joined ${state.team.name}.`}</p>;
   }
   const { invitation } = state;
+  const picture = gamePhoto(invitation.game_name) ?? gameBanner(invitation.game_name);
   return (
-    <div className="cut-corners flex flex-col gap-4 border-t-2 border-gold bg-surface p-8">
-      <p className="font-display text-sm font-bold uppercase tracking-[0.3em] text-gold">
-        You are invited
-      </p>
-      <h2 className="font-display text-4xl font-bold normal-case">{invitation.team_name}</h2>
-      <div className="flex items-center gap-4">
-        <img src={gameBanner(invitation.game_name)} alt="" className="h-12 w-20 object-cover" />
-        <p className="text-sm text-ink-muted">{`${invitation.game_name}, invitation for ${invitation.label}`}</p>
+    <div className="cut-corners flex flex-col border-t-2 border-gold bg-surface">
+      <div className="relative h-36">
+        <img src={picture} alt="" className="h-full w-full object-cover" />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-surface to-transparent"
+        />
       </div>
-      {actionError && <ErrorBanner message={actionError} />}
-      {signedIn && (
-        <Button onClick={onJoin} disabled={joining}>
-          {joining ? 'Joining...' : 'Join this team'}
-        </Button>
-      )}
+      <div className="flex flex-col gap-4 p-8 pt-2">
+        <p className="font-display text-sm font-bold uppercase tracking-[0.3em] text-gold">
+          You are invited
+        </p>
+        <h2 className="font-display text-4xl font-bold normal-case">{invitation.team_name}</h2>
+        <p className="text-sm text-ink-muted">{`${invitation.game_name}, invitation for ${invitation.label}`}</p>
+        {actionError && <ErrorBanner message={actionError} />}
+        {signedIn && (
+          <Button onClick={onJoin} disabled={joining}>
+            {joining ? 'Joining...' : 'Join this team'}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

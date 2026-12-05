@@ -56,6 +56,16 @@ test('shows the team, the game and the label, and a signed-in user can join', ()
   expect(onJoin).toHaveBeenCalledTimes(1);
 });
 
+test('a game without a picture still shows the invitation', () => {
+  show({
+    status: 'ready',
+    invitation: { ...ready.invitation, game_name: 'Chess' },
+  });
+
+  expect(screen.getByRole('heading', { name: 'Wolves' })).toBeInTheDocument();
+  expect(screen.getByText('Chess, invitation for Alex')).toBeInTheDocument();
+});
+
 test('a visitor without an account sees no join button', () => {
   show(ready, { signedIn: false });
 
