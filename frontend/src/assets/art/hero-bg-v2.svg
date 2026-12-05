@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#fff" stroke-opacity="0.04"/>
+    </pattern>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E8B84A" stop-opacity="0.16"/><stop offset="1" stop-color="#E8B84A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="red" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E63946" stop-opacity="0.18"/><stop offset="1" stop-color="#E63946" stop-opacity="0"/>
+    </linearGradient>
+    <!-- soft gold halo behind the headline -->
+    <radialGradient id="halo" cx="0.5" cy="0.45" r="0.45">
+      <stop offset="0" stop-color="#E8B84A" stop-opacity="0.12"/><stop offset="1" stop-color="#E8B84A" stop-opacity="0"/>
+    </radialGradient>
+    <!-- darkens the very bottom so the next section blends in -->
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.7" stop-color="#0A0B10" stop-opacity="0"/><stop offset="1" stop-color="#0A0B10" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- same base as hero-bg.svg -->
+  <rect width="1600" height="900" fill="#0A0B10"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <polygon points="0,900 560,900 980,0 420,0" fill="url(#gold)"/>
+  <polygon points="1600,900 1040,900 1460,0 1600,0" fill="url(#red)"/>
+  <polygon points="620,900 700,900 1120,0 1040,0" fill="#E8B84A" fill-opacity="0.05"/>
+
+  <!-- new: halo -->
+  <rect width="1600" height="900" fill="url(#halo)"/>
+
+  <!-- new: crown outline (5 points) low on the page, very faint -->
+  <g fill="none" stroke="#E8B84A" stroke-linejoin="miter">
+    <polyline points="360,820 440,560 580,700 800,480 1020,700 1160,560 1240,820 360,820" stroke-width="3" stroke-opacity="0.18"/>
+    <polyline points="420,820 480,640 590,740 800,560 1010,740 1120,640 1180,820" stroke-width="1.5" stroke-opacity="0.12"/>
+  </g>
+  <!-- crown tips -->
+  <g fill="#E8B84A" fill-opacity="0.35">
+    <polygon points="800,460 812,480 800,500 788,480"/>
+    <polygon points="440,540 450,558 440,576 430,558"/>
+    <polygon points="1160,540 1170,558 1160,576 1150,558"/>
+  </g>
+
+  <!-- new: crimson corner accents -->
+  <g stroke="#E63946" stroke-width="3" stroke-opacity="0.35" fill="none">
+    <path d="M40 120V40H120"/><path d="M1560 780V860H1480"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#fade)"/>
+</svg>
