@@ -23,8 +23,15 @@ export type TournamentSummary = {
 };
 export type TournamentsResponse = { tournaments: TournamentSummary[] };
 
-// The public detail page adds the description and the game id.
-export type PublicTournament = TournamentSummary & { game_ID: number; description: string };
+// A team registered for a tournament (approved teams only, the server decides).
+export type Participant = { id: number; name: string };
+
+// The public detail page adds the description, the game id and the registered teams.
+export type PublicTournament = TournamentSummary & {
+  game_ID: number;
+  description: string;
+  teams: Participant[];
+};
 export type PublicTournamentResponse = { tournament: PublicTournament };
 
 // The admin list shows the status too.

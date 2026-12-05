@@ -12,6 +12,10 @@ const tournament: PublicTournament = {
   start_date: '2031-01-05',
   max_teams: 8,
   registered_count: 2,
+  teams: [
+    { id: 1, name: 'Wolves' },
+    { id: 2, name: 'Lions' },
+  ],
 };
 
 function show(state: TournamentState) {
@@ -54,4 +58,12 @@ test('shows text from the admin as plain text, not as HTML', () => {
   });
 
   expect(screen.getByText('<b>bold</b>')).toBeInTheDocument();
+});
+
+test('shows the registered teams', () => {
+  show({ status: 'ready', tournament });
+
+  expect(screen.getByRole('heading', { name: 'Participants' })).toBeInTheDocument();
+  expect(screen.getByText('Wolves')).toBeInTheDocument();
+  expect(screen.getByText('Lions')).toBeInTheDocument();
 });

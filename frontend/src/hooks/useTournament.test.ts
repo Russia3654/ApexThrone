@@ -15,6 +15,7 @@ const tournament = {
   start_date: '2031-01-01',
   max_teams: 8,
   registered_count: 2,
+  teams: [{ id: 1, name: 'Wolves' }],
 };
 
 test('starts loading, then holds the tournament', async () => {

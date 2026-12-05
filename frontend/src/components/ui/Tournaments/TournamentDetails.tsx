@@ -2,6 +2,7 @@ import { TournamentState } from '../../../hooks/useTournament';
 import { formatDate } from '../../../utils/formatDate';
 import { gameBanner } from '../../../utils/gameBanner';
 import { splitAccent } from '../../../utils/splitAccent';
+import ParticipantList from './ParticipantList';
 import SlotsBar from './SlotsBar';
 import SlotsChip from './SlotsChip';
 
@@ -66,6 +67,7 @@ export default function TournamentDetails({ state }: { state: TournamentState })
           <p className="whitespace-pre-line text-ink-muted">{tournament.description}</p>
         </section>
       )}
+      <ParticipantList teams={tournament.teams} />
     </article>
   );
 }
