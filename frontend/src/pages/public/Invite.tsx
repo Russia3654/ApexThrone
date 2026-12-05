@@ -22,13 +22,15 @@ export default function Invite() {
         onJoin={join}
       />
       {state.status === 'ready' && auth.status === 'anonymous' && (
-        <section className="cut-corners flex flex-col items-start gap-3 border-t-2 border-gold bg-surface p-8">
+        <section className="cut-corners flex flex-col items-start gap-3 border-t-2 border-surface-2 bg-surface p-8">
           <h2 className="text-2xl font-bold">Sign in to join</h2>
           <p className="text-ink-muted">
             Sign in or create an account, then open this link again to join.
           </p>
-          <LinkButton to="/login">Sign in</LinkButton>
-          <BackLink to="/register">No account yet? Create one</BackLink>
+          <div className="flex flex-wrap items-center gap-4">
+            <LinkButton to="/login">Sign in</LinkButton>
+            <BackLink to="/register">No account yet? Create one</BackLink>
+          </div>
         </section>
       )}
       {state.status === 'joined' && <LinkButton to="/dashboard">Go to my dashboard</LinkButton>}
