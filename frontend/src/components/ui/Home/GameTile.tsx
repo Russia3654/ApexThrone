@@ -10,7 +10,7 @@ export default function GameTile({ name, teamSize, number }: GameTileProps) {
         <img
           src={photo}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-right"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
       )}
       <img
