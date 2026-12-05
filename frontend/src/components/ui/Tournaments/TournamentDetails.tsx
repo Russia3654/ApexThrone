@@ -60,7 +60,7 @@ export default function TournamentDetails({ state }: { state: TournamentState })
           <p className="whitespace-pre-line text-ink-muted">{tournament.description}</p>
         </section>
       )}
-      <ParticipantList teams={tournament.teams} />
+      <ParticipantList teams={tournament.teams} max={tournament.max_teams} />
     </article>
   );
 }

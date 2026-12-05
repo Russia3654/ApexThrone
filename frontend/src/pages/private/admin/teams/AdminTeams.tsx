@@ -1,5 +1,6 @@
 import AdminTeamRow from '../../../../components/ui/Dashboard/AdminTeamRow';
 import DataTable from '../../../../components/ui/Dashboard/DataTable';
+import StateMessage from '../../../../components/ui/Content/StateMessage';
 import PageHeader from '../../../../components/ui/Dashboard/PageHeader';
 import Pagination from '../../../../components/ui/Dashboard/Pagination';
 import { usePagination } from '../../../../hooks/usePagination';
@@ -19,13 +20,11 @@ export default function AdminTeams() {
           {actionError}
         </p>
       )}
-      {state.status === 'loading' && <p role="status">Loading teams...</p>}
-      {state.status === 'error' && (
-        <p role="alert" className="text-crimson">
-          {state.message}
-        </p>
+      {state.status === 'loading' && <StateMessage kind="loading" label="Loading teams..." />}
+      {state.status === 'error' && <StateMessage kind="error" message={state.message} />}
+      {state.status === 'ready' && state.teams.length === 0 && (
+        <StateMessage kind="empty" title="No teams yet" />
       )}
-      {state.status === 'ready' && state.teams.length === 0 && <p>No teams yet.</p>}
       {state.status === 'ready' && state.teams.length > 0 && (
         <DataTable label="Teams" columns={COLUMNS}>
           {paging.rows.map((team) => (

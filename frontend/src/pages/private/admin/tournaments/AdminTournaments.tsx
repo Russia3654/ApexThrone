@@ -1,5 +1,6 @@
 import AdminTournamentRow from '../../../../components/ui/Dashboard/AdminTournamentRow';
 import DataTable from '../../../../components/ui/Dashboard/DataTable';
+import StateMessage from '../../../../components/ui/Content/StateMessage';
 import PageHeader from '../../../../components/ui/Dashboard/PageHeader';
 import LinkButton from '../../../../components/ui/Links/LinkButton';
 import Pagination from '../../../../components/ui/Dashboard/Pagination';
@@ -19,13 +20,11 @@ export default function AdminTournaments() {
         backLink={{ to: '/admin', label: 'Back to Dashboard' }}
         actions={<LinkButton to="/admin/tournaments/new">Add Tournament</LinkButton>}
       />
-      {state.status === 'loading' && <p role="status">Loading tournaments...</p>}
-      {state.status === 'error' && (
-        <p role="alert" className="text-crimson">
-          {state.message}
-        </p>
+      {state.status === 'loading' && <StateMessage kind="loading" label="Loading tournaments..." />}
+      {state.status === 'error' && <StateMessage kind="error" message={state.message} />}
+      {state.status === 'ready' && state.tournaments.length === 0 && (
+        <StateMessage kind="empty" title="No tournaments yet" />
       )}
-      {state.status === 'ready' && state.tournaments.length === 0 && <p>No tournaments yet.</p>}
       {state.status === 'ready' && state.tournaments.length > 0 && (
         <DataTable label="Tournaments" columns={COLUMNS}>
           {paging.rows.map((tournament) => (

@@ -1,13 +1,22 @@
 import { Participant } from '../../../types/tournaments';
 
-export default function ParticipantList({ teams }: { teams: Participant[] }) {
+const MAX_OPEN_SLOTS = 4;
+
+type ParticipantListProps = { teams: Participant[]; max: number };
+
+export default function ParticipantList({ teams, max }: ParticipantListProps) {
+  // Empty placeholders show what is still free; at most 4 so the list stays short.
+  const openSlots = Math.min(MAX_OPEN_SLOTS, Math.max(0, max - teams.length));
   return (
     <section aria-labelledby="participants-title" className="flex flex-col gap-3">
-      <h2 id="participants-title" className="font-display text-2xl font-bold uppercase">
-        <span className="text-gold">Participants</span>
-      </h2>
+      <div className="flex items-baseline gap-3">
+        <h2 id="participants-title" className="font-display text-2xl font-bold uppercase">
+          <span className="text-gold">Participants</span>
+        </h2>
+        <span className="text-ink-muted">{`${teams.length} / ${max}`}</span>
+      </div>
       {teams.length === 0 ? (
-        <p className="text-ink-muted">No team has registered yet.</p>
+        <p className="cut-corners bg-surface p-4 text-ink-muted">Be the first team to register.</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {teams.map((team, index) => (
@@ -16,6 +25,16 @@ export default function ParticipantList({ teams }: { teams: Participant[] }) {
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="font-display text-lg font-bold">{team.name}</span>
+            </li>
+          ))}
+          {Array.from({ length: openSlots }, (_, index) => (
+            <li
+              key={`open-${index}`}
+              aria-hidden="true"
+              className="cut-corners flex items-center gap-4 p-4 text-ink-muted opacity-70 ring-1 ring-white/10"
+            >
+              <span className="font-display text-2xl font-bold">+</span>
+              <span className="font-display text-lg">Open slot</span>
             </li>
           ))}
         </ul>

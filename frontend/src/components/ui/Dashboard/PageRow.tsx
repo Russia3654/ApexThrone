@@ -10,9 +10,19 @@ export default function PageRow({ page }: { page: AdminPage }) {
   return (
     <tr className="border-t border-surface-2 hover:bg-surface">
       <th scope="row" className={`${CELL} font-normal ${isCore ? '' : 'pl-10 text-ink-muted'}`}>
+        {!isCore && (
+          <span aria-hidden="true" className="mr-2 text-gold">
+            ↳
+          </span>
+        )}
         {page.menu_name}
+        {isCore && (
+          <span className="ml-3 bg-white/10 px-2 py-0.5 font-display text-xs font-bold uppercase tracking-widest text-ink-muted">
+            Core
+          </span>
+        )}
       </th>
-      <td className={CELL}>{isCore ? 'Core' : 'Subpage'}</td>
+      <td className={CELL}>{isCore ? 'Core page' : 'Subpage'}</td>
       <td className={CELL}>{page.position}</td>
       <td className={CELL}>{page.visible ? 'Yes' : 'No'}</td>
       <td className={CELL}>{page.status}</td>
