@@ -156,6 +156,48 @@ final class TeamsController
         ]]);
     }
 
+    public function members(): void
+    {
+        $userID = (new UserGuard())->require($this->config);
+        if ($userID === null) {
+            return;
+        }
+        $id = $this->readId();
+        if ($id === null) {
+            return;
+        }
+
+        $mysqli = (new Database($this->config))->connection();
+        $query_search = $mysqli->prepare('SELECT t.ID AS id, t.name, t.status, g.name AS game_name FROM teams t JOIN games g ON g.ID = t.game_ID WHERE t.ID = ?');
+        $query_search->bind_param('i', $id);
+        $query_search->execute();
+        $team = $query_search->get_result()->fetch_assoc();
+        if ($team === null) {
+            Response::error('Team not found', 404);
+            return;
+        }
+        $team['id'] = (int) $team['id'];
+
+        $query_search = $mysqli->prepare('SELECT ID FROM team_members WHERE team_ID = ? AND user_ID = ?');
+        $query_search->bind_param('ii', $id, $userID);
+        $query_search->execute();
+        $users = $query_search->get_result()->fetch_assoc();
+        if ($users === null) {
+            Response::error('Not a member of this team', 403);
+            return;
+        }
+
+        $query_search = $mysqli->prepare("SELECT u.ID AS id, u.username, m.role FROM team_members m JOIN users u ON u.ID = m.user_ID WHERE m.team_ID = ? ORDER BY m.role = 'captain' DESC, u.username");
+        $query_search->bind_param("i", $id);
+        $query_search->execute();
+        $members = $query_search->get_result()->fetch_all(MYSQLI_ASSOC);
+        foreach ($members as $i => $value) {
+            $members[$i]['id'] = (int) $value['id'];
+        }
+
+        Response::json(['team' => $team, 'members' => $members]);
+    }
+
     private function readId(): ?int
     {
         $id = $_GET['id'] ?? null;
