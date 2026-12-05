@@ -9,7 +9,7 @@ export default function PublicLayout() {
   const account = useAccountLink();
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-ink">
+    <div className="flex min-h-screen flex-col text-ink">
       <PublicNavbar links={links} account={account} />
       {status === 'loading' && (
         <p role="status" className="sr-only">

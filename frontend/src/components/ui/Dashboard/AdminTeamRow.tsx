@@ -40,6 +40,8 @@ export default function AdminTeamRow({ team, busy, onDecide }: AdminTeamRowProps
       <td className={CELL}>
         <div className="flex gap-2">
           <Button
+            small
+            variant="primaryOutline"
             label={`Approve ${team.name}`}
             disabled={busy || team.status === 'approved'}
             onClick={handleApprove}
@@ -47,7 +49,8 @@ export default function AdminTeamRow({ team, busy, onDecide }: AdminTeamRowProps
             Approve
           </Button>
           <Button
-            variant="danger"
+            small
+            variant="dangerOutline"
             label={confirming ? `Confirm reject ${team.name}` : `Reject ${team.name}`}
             disabled={busy || team.status === 'rejected'}
             onClick={handleReject}
@@ -55,7 +58,11 @@ export default function AdminTeamRow({ team, busy, onDecide }: AdminTeamRowProps
             {confirming ? 'Confirm' : 'Reject'}
           </Button>
           {confirming && (
-            <Button label={`Cancel rejecting ${team.name}`} onClick={() => setConfirming(false)}>
+            <Button
+              small
+              label={`Cancel rejecting ${team.name}`}
+              onClick={() => setConfirming(false)}
+            >
               Cancel
             </Button>
           )}

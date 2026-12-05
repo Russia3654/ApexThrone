@@ -14,7 +14,8 @@ export default function Login() {
 
   return (
     <CredentialsForm
-      title="Sign in"
+      title="Welcome back"
+      subtitle="Sign in to manage your teams and tournaments."
       submitLabel="Sign in"
       passwordAutoComplete="current-password"
       form={form}

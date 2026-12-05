@@ -19,6 +19,11 @@ export type MyTeam = TeamSummary & {
   team_size: number;
   role: TeamRole;
 };
+export type TeamMember = { id: number; username: string; role: TeamRole };
+export type TeamMembersResponse = {
+  team: TeamSummary & { game_name: string };
+  members: TeamMember[];
+};
 export type MyTeamsResponse = { teams: MyTeam[] };
 
 export type AdminTeam = TeamSummary & { game_name: string; owner: string };

@@ -1,5 +1,5 @@
 import { ButtonType, ButtonVariant } from '../../../types/ui';
-import { BASE, VARIANTS } from '../../../utils/buttonStyles';
+import { BASE, SMALL, VARIANTS } from '../../../utils/buttonStyles';
 
 type ButtonProps = {
   type?: ButtonType;
@@ -8,6 +8,8 @@ type ButtonProps = {
   disabled?: boolean;
   onClick?: () => void;
   label?: string;
+  fullWidth?: boolean;
+  small?: boolean;
 };
 const Button = ({
   type = 'button',
@@ -16,11 +18,21 @@ const Button = ({
   onClick,
   disabled,
   label,
+  fullWidth,
+  small,
 }: ButtonProps) => {
   return (
     <button
       type={type}
-      className={`${BASE} ${VARIANTS[variant]} disabled:opacity-60`}
+      className={[
+        BASE,
+        VARIANTS[variant],
+        'disabled:opacity-60',
+        fullWidth && 'w-full',
+        small && SMALL,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       onClick={onClick}
       disabled={disabled}
       aria-label={label}

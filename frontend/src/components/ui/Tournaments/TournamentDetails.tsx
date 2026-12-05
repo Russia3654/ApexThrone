@@ -1,5 +1,19 @@
 import { TournamentState } from '../../../hooks/useTournament';
 import { formatDate } from '../../../utils/formatDate';
+import { gameBanner } from '../../../utils/gameBanner';
+import { splitAccent } from '../../../utils/splitAccent';
+import ParticipantList from './ParticipantList';
+import SlotsBar from './SlotsBar';
+import SlotsChip from './SlotsChip';
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="cut-corners bg-surface p-4">
+      <p className="font-display text-2xl font-bold text-gold">{value}</p>
+      <p className="text-xs uppercase tracking-widest text-ink-muted">{label}</p>
+    </div>
+  );
+}
 
 export default function TournamentDetails({ state }: { state: TournamentState }) {
   if (state.status === 'loading') {
@@ -18,22 +32,42 @@ export default function TournamentDetails({ state }: { state: TournamentState })
   }
 
   const { tournament } = state;
-  const full = tournament.registered_count >= tournament.max_teams;
+  const [start, accent] = splitAccent(tournament.name);
 
   return (
-    <article className="flex flex-col gap-3">
-      <h1 className="font-display text-3xl font-bold uppercase tracking-widest text-gold">
-        {tournament.name}
-      </h1>
-      <p className="text-gold">{tournament.game_name}</p>
-      <p className="text-ink-muted">{formatDate(tournament.start_date)}</p>
-      <p className="text-ink-muted">
-        {`${tournament.registered_count} / ${tournament.max_teams} teams`}
-        {full && <span className="ml-2 font-bold text-crimson">Full</span>}
-      </p>
+    <article className="flex flex-col gap-6">
+      <header
+        className="cut-corners relative flex min-h-[200px] flex-col justify-end gap-2 overflow-hidden bg-surface bg-cover bg-center p-6"
+        style={{ backgroundImage: `url(${gameBanner(tournament.game_name)})` }}
+      >
+        {/* dark overlay: keeps the title readable */}
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-transparent"
+          aria-hidden
+        />
+        <div className="relative">
+          <SlotsChip registered={tournament.registered_count} max={tournament.max_teams} />
+        </div>
+        <h1 className="relative font-display text-4xl font-bold uppercase tracking-wider">
+          {start && `${start} `}
+          <span className="text-gold">{accent}</span>
+        </h1>
+      </header>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Fact label="Date" value={formatDate(tournament.start_date)} />
+        <Fact label="Game" value={tournament.game_name} />
+        <Fact
+          label="Teams"
+          value={`${tournament.registered_count} / ${tournament.max_teams} teams`}
+        />
+      </div>
+      <SlotsBar registered={tournament.registered_count} max={tournament.max_teams} />
       {tournament.description !== '' && (
-        <p className="whitespace-pre-line text-ink">{tournament.description}</p>
+        <section className="cut-corners relative bg-surface p-6 pl-7 before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-gold">
+          <p className="whitespace-pre-line text-ink-muted">{tournament.description}</p>
+        </section>
       )}
+      <ParticipantList teams={tournament.teams} />
     </article>
   );
 }

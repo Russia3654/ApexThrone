@@ -1,4 +1,11 @@
-import { createTeam, getAdminTeams, getGames, getMyTeams, setTeamStatus } from './teamsApi';
+import {
+  createTeam,
+  getAdminTeams,
+  getGames,
+  getMyTeams,
+  getTeamMembers,
+  setTeamStatus,
+} from './teamsApi';
 
 const fetchMock = jest.fn();
 
@@ -81,4 +88,18 @@ test('setTeamStatus posts the decision for that team', async () => {
     '/api/admin/team/status?id=3',
     jsonPost('{"status":"approved"}'),
   );
+});
+
+test('getTeamMembers asks for the team and returns its members', async () => {
+  const members = [
+    { id: 1, username: 'ana', role: 'captain' },
+    { id: 2, username: 'ben', role: 'player' },
+  ];
+  serverAnswers(200, {
+    team: { id: 3, name: 'Wolves', status: 'approved', game_name: 'Valorant' },
+    members,
+  });
+
+  await expect(getTeamMembers(3)).resolves.toEqual(members);
+  expect(fetchMock).toHaveBeenCalledWith('/api/user/team?id=3');
 });

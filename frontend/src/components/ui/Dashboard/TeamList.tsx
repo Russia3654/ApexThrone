@@ -1,6 +1,5 @@
 import { MyTeamsState } from '../../../hooks/useMyTeams';
-import { TEAM_STATUS_LABELS } from '../../../utils/teamStatus';
-import InviteForm from '../Forms/InviteForm';
+import TeamCard from './TeamCard';
 
 export default function TeamList({ state }: { state: MyTeamsState }) {
   if (state.status === 'loading') {
@@ -25,16 +24,9 @@ export default function TeamList({ state }: { state: MyTeamsState }) {
     );
   }
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-4">
       {state.teams.map((team) => (
-        <li key={team.id} className="border border-surface-2 bg-surface p-4">
-          <h3 className="font-display text-xl font-bold normal-case text-gold">{team.name}</h3>
-          <p className="text-sm text-ink-muted">
-            {`${team.game_name}, ${team.team_size} players, you are ${team.role}`}
-          </p>
-          <p className="text-sm">{TEAM_STATUS_LABELS[team.status]}</p>
-          {team.role === 'captain' && team.status === 'approved' && <InviteForm teamID={team.id} />}
-        </li>
+        <TeamCard key={team.id} team={team} />
       ))}
     </ul>
   );

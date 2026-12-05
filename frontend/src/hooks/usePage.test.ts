@@ -8,7 +8,7 @@ jest.mock('../api/publicApi');
 const getPageMock = getPage as jest.MockedFunction<typeof getPage>;
 
 function makePage(slug: string): PublicPage {
-  return { menu_name: slug, slug, subjects: [], subpages: [] };
+  return { menu_name: slug, slug, subjects: [], subpages: [], parent: null };
 }
 
 function renderUsePage(slug: string) {

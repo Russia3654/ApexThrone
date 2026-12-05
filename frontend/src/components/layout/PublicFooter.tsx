@@ -26,7 +26,10 @@ export default function PublicFooter({ links }: PublicFooterProps) {
             ))}
           </ul>
         </nav>
-        <div>&copy; 2026 ApexThrone. All rights reserved.</div>
+        <div>
+          &copy; 2026 ApexThrone. All rights reserved.
+          <span className="block text-xs">Photos: Unsplash</span>
+        </div>
       </div>
     </footer>
   );

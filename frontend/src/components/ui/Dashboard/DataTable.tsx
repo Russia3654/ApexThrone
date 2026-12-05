@@ -23,7 +23,7 @@ export default function DataTable({ label, columns, children }: DataTableProps) 
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody className="[&_tr:hover]:bg-surface-2/50">{children}</tbody>
       </table>
     </div>
   );

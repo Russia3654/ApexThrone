@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity="0.04"/></pattern>
+    <linearGradient id="glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3DD9EB" stop-opacity="0.35"/><stop offset="1" stop-color="#3DD9EB" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#0A0B10" stop-opacity="0"/><stop offset="1" stop-color="#0A0B10" stop-opacity="0.9"/></linearGradient>
+  </defs>
+  <!-- base -->
+  <rect width="1200" height="600" fill="#0A0B10"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+  <!-- rising blocks, like a build -->
+  <g fill="#3DD9EB">
+    <rect x="620" y="460" width="120" height="140" fill-opacity="0.12"/>
+    <rect x="740" y="380" width="120" height="220" fill-opacity="0.2"/>
+    <rect x="860" y="300" width="120" height="300" fill-opacity="0.3"/>
+    <rect x="980" y="220" width="120" height="380" fill-opacity="0.45"/>
+  </g>
+  <g fill="none" stroke="#3DD9EB" stroke-width="3" stroke-opacity="0.8">
+    <path d="M620 460H740V380H860V300H980V220H1100"/>
+    <path d="M1100 220V600" stroke-opacity="0.3"/>
+  </g>
+  <!-- bottom fade keeps card text readable -->
+  <rect width="1200" height="600" fill="url(#fade)"/>
+</svg>

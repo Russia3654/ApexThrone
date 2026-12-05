@@ -46,6 +46,7 @@ describe('real API', () => {
       slug: 'about',
       subjects: [],
       subpages: [{ menu_name: 'Our history', slug: 'history' }],
+      parent: null,
     };
     serverAnswers(200, { page });
 

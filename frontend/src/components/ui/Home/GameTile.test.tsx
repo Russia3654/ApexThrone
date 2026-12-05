@@ -17,14 +17,22 @@ test('shows the game name as a heading and its team size', () => {
   expect(screen.getByText('5 players per team')).toBeInTheDocument();
 });
 
-test('uses the accent colour of the game', () => {
-  const tile = show('Valorant', 5);
+function bannerOf(name: string): string | null {
+  const { unmount } = render(
+    <ul>
+      <GameTile name={name} teamSize={5} />
+    </ul>,
+  );
+  const src = screen.getByRole('presentation').getAttribute('src');
+  unmount();
+  return src;
+}
 
-  expect(tile).toHaveClass('from-crimson');
-});
+test('shows the banner of the game, and a neutral one for an unknown game', () => {
+  const known = bannerOf('Valorant');
+  const unknown = bannerOf('A New Game');
 
-test('a game without its own colour falls back to gold', () => {
-  const tile = show('A New Game', 4);
-
-  expect(tile).toHaveClass('from-gold');
+  expect(known).toBeTruthy();
+  expect(unknown).toBeTruthy();
+  expect(known).not.toBe(unknown);
 });
