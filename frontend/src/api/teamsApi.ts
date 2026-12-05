@@ -8,6 +8,8 @@ import {
   MyTeam,
   MyTeamsResponse,
   TeamDecision,
+  TeamMember,
+  TeamMembersResponse,
   TeamInput,
   TeamStatusResponse,
 } from '../types/teams';
@@ -21,6 +23,11 @@ export async function getGames(): Promise<Game[]> {
 export async function getMyTeams(): Promise<MyTeam[]> {
   const { teams } = await apiGet<MyTeamsResponse>('/user/teams');
   return teams;
+}
+
+export async function getTeamMembers(id: number): Promise<TeamMember[]> {
+  const { members } = await apiGet<TeamMembersResponse>(`/user/team?id=${id}`);
+  return members;
 }
 
 export async function createTeam(input: TeamInput): Promise<CreatedTeam> {
