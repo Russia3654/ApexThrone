@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useMenu } from '../../hooks/useMenu';
 import { useAccountLink } from '../../hooks/useAccountLink';
 import PublicFooter from './PublicFooter';
@@ -7,6 +7,8 @@ import PublicNavbar from './PublicNavbar';
 export default function PublicLayout() {
   const { links, status } = useMenu();
   const account = useAccountLink();
+  // the user area has its own sidebar and no footer
+  const inUserArea = useLocation().pathname.startsWith('/dashboard');
 
   return (
     <div className="flex min-h-screen flex-col text-ink">
@@ -24,7 +26,7 @@ export default function PublicLayout() {
       <main className="w-full flex-1">
         <Outlet />
       </main>
-      <PublicFooter links={links} />
+      {!inUserArea && <PublicFooter links={links} />}
     </div>
   );
 }
