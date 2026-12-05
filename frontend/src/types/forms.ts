@@ -1,4 +1,5 @@
 import { PageStatus } from './api';
+import { TournamentStatus } from './tournaments';
 
 // form fields hold text, because that is what inputs give
 export type PageFormValues = {
@@ -18,4 +19,13 @@ export type SubjectFormValues = {
   visible: boolean;
   content: string;
   status: PageStatus;
+};
+
+export type TournamentFormValues = {
+  name: string;
+  game_ID: string;
+  description: string;
+  start_date: string;
+  max_teams: string;
+  status: TournamentStatus;
 };

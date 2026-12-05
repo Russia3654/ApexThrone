@@ -4,7 +4,7 @@ type TextFieldProps = {
   label: string;
   name: string;
   value: string;
-  type?: 'text' | 'password' | 'number';
+  type?: 'text' | 'password' | 'number' | 'date';
   disabled?: boolean;
   maxLength?: number;
   autoComplete?: string;

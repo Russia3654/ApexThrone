@@ -12,6 +12,7 @@ const wolves: MyTeam = {
   id: 3,
   name: 'Wolves',
   status: 'pending',
+  game_ID: 1,
   game_name: 'Valorant',
   team_size: 5,
   role: 'captain',

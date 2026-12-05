@@ -18,6 +18,7 @@ const links: LinksType[] = [
   { to: '/admin/subjects', label: 'Subjects', end: false },
   { to: '/admin/pages', label: 'Pages', end: false },
   { to: '/admin/teams', label: 'Teams', end: false },
+  { to: '/admin/tournaments', label: 'Tournaments', end: false },
 ];
 
 const AdminLayout = () => {

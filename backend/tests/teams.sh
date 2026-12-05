@@ -101,6 +101,7 @@ check 'the creator sees the team' "$(has "\"name\":\"$team_name\"")"
 check 'the creator is its captain' "$(has '"role":"captain"')"
 check 'it shows the game name' "$(has '"game_name":"Valorant"')"
 check 'it shows the team size as a number' "$(has '"team_size":5')"
+check 'it shows the game id as a number (the registration box needs it)' "$(has "\"game_ID\":$game_id")"
 check 'it shows exactly one team (the refused duplicate left nothing)' "$([ "$(grep -o '"role":' "$body" | wc -l)" = 1 ] && echo 1 || echo 0)"
 check 'no password or hash is sent' "$([ "$code" = 200 ] && ! grep -Eq 'password|\$2y\$' "$body" && echo 1 || echo 0)"
 request "$jar2" GET /user/teams

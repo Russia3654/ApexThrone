@@ -82,7 +82,7 @@ final class PublicController
     public function tournaments(): void
     {
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' ORDER BY t.start_date ASC");
+        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date >= CURDATE() ORDER BY t.start_date ASC");
         $rows = $query_search->fetch_all(MYSQLI_ASSOC);
         foreach ($rows as $i => $value) {
             $rows[$i]['id'] = (int) $value['id'];

@@ -13,7 +13,12 @@ export type CreatedTeam = TeamInput & { id: number; status: TeamStatus };
 export type CreatedTeamResponse = { team: CreatedTeam };
 
 type TeamSummary = { id: number; name: string; status: TeamStatus };
-export type MyTeam = TeamSummary & { game_name: string; team_size: number; role: TeamRole };
+export type MyTeam = TeamSummary & {
+  game_ID: number;
+  game_name: string;
+  team_size: number;
+  role: TeamRole;
+};
 export type MyTeamsResponse = { teams: MyTeam[] };
 
 export type AdminTeam = TeamSummary & { game_name: string; owner: string };
