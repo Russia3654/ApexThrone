@@ -13,9 +13,7 @@ export default function Invite() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-3xl font-bold uppercase tracking-widest text-gold">
-        Team invitation
-      </h1>
+      <h1 className="sr-only">Team invitation</h1>
       <InvitationView
         state={state}
         signedIn={signedIn}
