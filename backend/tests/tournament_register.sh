@@ -145,6 +145,28 @@ check 'a third team in a tournament of 2 places answers 409' "$(status_is 409)"
 check 'and says "Tournament is full"' "$(has 'Tournament is full')"
 request '' GET "/tournament?id=$small"
 check 'the public count is 2' "$(has '"registered_count":2')"
+# the public page lists the registered teams (only id and name)
+check 'the public page has a "teams" list' "$(has '"teams":[')"
+check 'it lists team 1' "$(has "\"name\":\"Test Team 1 $suffix\"")"
+check 'it lists team 2' "$(has "\"name\":\"Test Team 2 $suffix\"")"
+check 'it does not list the team that was refused (team 5)' "$([ "$(has "Test Team 5 $suffix")" = 0 ] && echo 1 || echo 0)"
+pos_1=$(grep -bo "Test Team 1 $suffix" "$body" | head -1 | cut -d: -f1)
+pos_2=$(grep -bo "Test Team 2 $suffix" "$body" | head -1 | cut -d: -f1)
+check 'teams come in order of registration (1 before 2)' "$([ -n "$pos_1" ] && [ -n "$pos_2" ] && [ "$pos_1" -lt "$pos_2" ] && echo 1 || echo 0)"
+check 'a team id is a number, not text' "$(grep -Eq "\"teams\":\[\{\"id\":$t1," "$body" && echo 1 || echo 0)"
+teams_part=$(grep -Eo '"teams":\[.*\]' "$body")
+leaks=0
+for key in owner status members role user_ID game_ID created_at; do
+    if echo "$teams_part" | grep -qF "\"$key\":"; then leaks=1; fi
+done
+check 'a listed team exposes only id and name' "$([ -n "$teams_part" ] && [ "$leaks" = 0 ] && echo 1 || echo 0)"
+# a rejected team disappears from the list (then it is approved again for the next checks)
+request "$admin" POST "/admin/team/status?id=$t2" '{"status":"rejected"}'
+check 'the admin rejects team 2 after it registered' "$(status_is 200)"
+request '' GET "/tournament?id=$small"
+check 'a rejected team leaves the public list' "$([ "$(has "Test Team 2 $suffix")" = 0 ] && echo 1 || echo 0)"
+approve "$t2"
+check 'team 2 is approved again' "$(status_is 200)"
 reg "$captain" "$big" "$t1"
 check 'a team can enter a second tournament: 201' "$(status_is 201)"
 

@@ -116,6 +116,15 @@ final class PublicController
         $tournament['max_teams'] = (int) $tournament['max_teams'];
         $tournament['registered_count'] = (int) $tournament['registered_count'];
 
+        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name FROM tournament_registrations r JOIN teams t ON t.ID = r.team_ID WHERE r.tournament_ID = ? AND t.status = 'approved' ORDER BY r.created_at, r.ID");
+        $query_search->bind_param('i', $tournament['id']);
+        $query_search->execute();
+        $teams = $query_search->get_result()->fetch_all(MYSQLI_ASSOC);
+        foreach ($teams as $i => $value) {
+            $teams[$i]['id'] = (int) $value['id'];
+        }
+
+        $tournament['teams'] = $teams;
 
         Response::json(['tournament' => $tournament]);
     }
