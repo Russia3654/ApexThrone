@@ -1,11 +1,11 @@
 import { Participant } from '../../../types/tournaments';
 
-const MAX_OPEN_SLOTS = 4;
+const MAX_OPEN_SLOTS = 1;
 
 type ParticipantListProps = { teams: Participant[]; max: number };
 
 export default function ParticipantList({ teams, max }: ParticipantListProps) {
-  // Empty placeholders show what is still free; at most 4 so the list stays short.
+  // Empty placeholders show what is still free; just one, gone when the tournament is full.
   const openSlots = Math.min(MAX_OPEN_SLOTS, Math.max(0, max - teams.length));
   return (
     <section aria-labelledby="participants-title" className="flex flex-col gap-3">

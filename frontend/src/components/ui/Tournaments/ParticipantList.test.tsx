@@ -31,10 +31,10 @@ test('shows a team name as plain text, never as HTML', () => {
   expect(screen.getByText('<b>Hack</b>')).toBeInTheDocument();
 });
 
-test('shows at most 4 open slots, hidden from screen readers', () => {
+test('shows one open slot, hidden from screen readers', () => {
   render(<ParticipantList teams={[{ id: 1, name: 'Wolves' }]} max={16} />);
 
-  expect(screen.getAllByText('Open slot', { ignore: 'x' })).toHaveLength(4);
+  expect(screen.getAllByText('Open slot', { ignore: 'x' })).toHaveLength(1);
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
 });
 
