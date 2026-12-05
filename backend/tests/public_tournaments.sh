@@ -37,6 +37,7 @@ suffix="$(date +%s)$((RANDOM % 1000))"
 name_a="Test Cup A $suffix"      # published, later date
 name_b="Test Cup B $suffix"      # published, earlier date
 name_d="Test Cup D $suffix"      # draft
+name_p="Test Cup P $suffix"      # published, already started
 
 # ---- setup: admin login, a game, three tournaments
 request "$jar" POST /admin/login "{\"username\":\"admin\",\"password\":\"$PASS_OK\"}"
@@ -54,7 +55,10 @@ id_b=$(id_of)
 request "$jar" POST /admin/tournaments "$(cup "$name_d" "$g" 'Secret draft' 2030-07-07 8 draft)"
 check 'setup: draft cup D created' "$(status_is 201)"
 id_d=$(id_of)
-if [ -z "$id_a" ] || [ -z "$id_b" ] || [ -z "$id_d" ]; then echo 'FAIL - setup failed, stopping'; exit 1; fi
+request "$jar" POST /admin/tournaments "$(cup "$name_p" "$g" 'Already played' 2020-01-01 8 published)"
+check 'setup: published cup P with a past date created' "$(status_is 201)"
+id_p=$(id_of)
+if [ -z "$id_a" ] || [ -z "$id_b" ] || [ -z "$id_d" ] || [ -z "$id_p" ]; then echo 'FAIL - setup failed, stopping'; exit 1; fi
 
 # ---- 1. the list (no cookie: a visitor)
 request '' GET /tournaments
@@ -63,6 +67,7 @@ check 'it returns a "tournaments" array' "$(has '"tournaments":[')"
 check 'it contains published cup A' "$(has "\"name\":\"$name_a\"")"
 check 'it contains published cup B' "$(has "\"name\":\"$name_b\"")"
 check 'it does NOT contain the draft' "$([ "$(has "\"name\":\"$name_d\"")" = 0 ] && echo 1 || echo 0)"
+check 'it does NOT contain a published tournament that already started' "$([ "$(has "\"name\":\"$name_p\"")" = 0 ] && echo 1 || echo 0)"
 check 'it shows the game name' "$(has '"game_name":')"
 check 'registered_count is a number and starts at 0' "$(has '"registered_count":0')"
 check 'max_teams is a number, not text' "$(has '"max_teams":8')"
@@ -81,6 +86,8 @@ check 'it returns the game name' "$(has '"game_name":')"
 check 'it returns game_ID as a number' "$(grep -Eq "\"game_ID\":$g[,}]" "$body" && echo 1 || echo 0)"
 check 'it returns registered_count 0' "$(has '"registered_count":0')"
 check 'it does not expose status' "$([ "$(has '"status"')" = 0 ] && echo 1 || echo 0)"
+request '' GET "/tournament?id=$id_p"
+check 'a tournament that already started keeps its own page (200)' "$(status_is 200)"
 request '' GET "/tournament?id=$id_d"
 check 'a draft answers 404' "$(status_is 404)"
 check 'and says "Tournament not found"' "$(has 'Tournament not found')"
@@ -105,7 +112,7 @@ request '' GET "/tournament?id=$id_d"
 check 'a finished tournament answers 404 too' "$(status_is 404)"
 
 # ---- cleanup
-for i in "$id_a" "$id_b" "$id_d"; do
+for i in "$id_a" "$id_b" "$id_d" "$id_p"; do
     request "$jar" POST "/admin/tournament/delete?id=$i"
     check "cleanup: cup $i deleted" "$(status_is 200)"
 done
