@@ -7,8 +7,8 @@ const AdminMenuPage = () => {
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="font-display text-3xl font-bold uppercase tracking-widest text-gold">
-        Dashboard
+      <h1 className="font-display text-3xl font-bold uppercase tracking-widest">
+        Admin <span className="text-gold">dashboard</span>
       </h1>
       <AdminSummary state={summary} />
       <nav aria-label="Shortcuts" className="flex flex-wrap gap-4">

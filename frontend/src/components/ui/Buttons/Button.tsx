@@ -8,6 +8,7 @@ type ButtonProps = {
   disabled?: boolean;
   onClick?: () => void;
   label?: string;
+  fullWidth?: boolean;
 };
 const Button = ({
   type = 'button',
@@ -16,11 +17,12 @@ const Button = ({
   onClick,
   disabled,
   label,
+  fullWidth,
 }: ButtonProps) => {
   return (
     <button
       type={type}
-      className={`${BASE} ${VARIANTS[variant]} disabled:opacity-60`}
+      className={`${BASE} ${VARIANTS[variant]} disabled:opacity-60${fullWidth ? 'w-full' : ''}`}
       onClick={onClick}
       disabled={disabled}
       aria-label={label}

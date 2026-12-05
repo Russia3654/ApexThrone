@@ -24,13 +24,13 @@ const TextField = ({
   return (
     <div className="flex flex-col gap-1">
       <label
-        className="font-display text-sm uppercase tracking-wider text-ink-muted"
+        className="font-display text-xs uppercase tracking-widest text-ink-muted"
         htmlFor={name}
       >
         {label}
       </label>
       <input
-        className="border border-surface-2 bg-surface px-3 py-2 text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        className="border border-surface-2 bg-bg px-3 py-2 text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
         id={name}
         name={name}
         value={value}

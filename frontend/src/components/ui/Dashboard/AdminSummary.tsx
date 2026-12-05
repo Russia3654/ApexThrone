@@ -1,4 +1,5 @@
 import { AdminSummaryState } from '../../../hooks/useAdminSummary';
+import StatCard from './StatCard';
 
 export default function AdminSummary({ state }: { state: AdminSummaryState }) {
   if (state.status === 'loading') {
@@ -16,15 +17,20 @@ export default function AdminSummary({ state }: { state: AdminSummaryState }) {
     );
   }
   return (
-    <section aria-labelledby="summary-title" className="cut-corners bg-surface p-6">
-      <h2 id="summary-title" className="font-display text-xl font-bold">
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title" className="mb-3 font-display text-xl font-bold">
         Teams
       </h2>
-      <p className="font-display text-5xl font-bold text-gold">{state.pending}</p>
-      <p className="text-ink-muted">
-        {state.pending === 1 ? 'team is waiting for approval' : 'teams are waiting for approval'}
-      </p>
-      <p className="text-sm text-ink-muted">{`${state.total} in total`}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <StatCard
+          value={state.pending}
+          tone="crimson"
+          label={
+            state.pending === 1 ? 'team is waiting for approval' : 'teams are waiting for approval'
+          }
+        />
+        <StatCard value={state.total} label="in total" />
+      </div>
     </section>
   );
 }

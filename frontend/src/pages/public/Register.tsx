@@ -14,7 +14,13 @@ export default function Register() {
 
   return (
     <CredentialsForm
-      title="Create account"
+      title="Join the throne"
+      subtitle="Create your account in under a minute."
+      perks={[
+        'Create a team for your game',
+        'Invite your players with a link',
+        'Register for university tournaments',
+      ]}
       submitLabel="Register"
       passwordAutoComplete="new-password"
       form={form}

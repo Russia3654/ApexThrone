@@ -24,7 +24,8 @@ test('shows how many teams wait and how many exist', () => {
   expect(screen.getByRole('heading', { name: 'Teams' })).toBeInTheDocument();
   expect(screen.getByText('2')).toBeInTheDocument();
   expect(screen.getByText('teams are waiting for approval')).toBeInTheDocument();
-  expect(screen.getByText('5 in total')).toBeInTheDocument();
+  expect(screen.getByText('5')).toBeInTheDocument();
+  expect(screen.getByText('in total')).toBeInTheDocument();
 });
 
 test('one waiting team uses the singular', () => {
