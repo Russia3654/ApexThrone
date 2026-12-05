@@ -23,7 +23,12 @@ export default function TournamentForm(props: TournamentFormProps) {
 
   return (
     <FormCard>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+      <form onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+        {error && (
+          <div className="sm:col-span-2">
+            <ErrorBanner message={error} />
+          </div>
+        )}
         <TextField
           label="Name"
           name="name"
@@ -38,13 +43,15 @@ export default function TournamentForm(props: TournamentFormProps) {
           onChange={onChange}
           options={gameOptions}
         />
-        <TextAreaField
-          label="Description"
-          name="description"
-          value={values.description}
-          onChange={onChange}
-          maxLength={2000}
-        />
+        <div className="sm:col-span-2">
+          <TextAreaField
+            label="Description"
+            name="description"
+            value={values.description}
+            onChange={onChange}
+            maxLength={2000}
+          />
+        </div>
         <TextField
           label="Start date"
           name="start_date"
@@ -66,10 +73,12 @@ export default function TournamentForm(props: TournamentFormProps) {
           onChange={onChange}
           options={['draft', 'published', 'finished']}
         />
-        {error && <ErrorBanner message={error} />}
-        <Button type="submit" disabled={saving}>
-          {saving ? 'Saving...' : 'Save'}
-        </Button>
+
+        <div className="sm:col-span-2">
+          <Button type="submit" disabled={saving}>
+            {saving ? 'Saving...' : 'Save'}
+          </Button>
+        </div>
       </form>
     </FormCard>
   );

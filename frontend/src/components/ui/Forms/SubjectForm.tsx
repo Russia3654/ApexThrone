@@ -24,7 +24,12 @@ export default function SubjectForm(props: SubjectFormProps) {
 
   return (
     <FormCard>
-      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+        {error && (
+          <div className="sm:col-span-2">
+            <ErrorBanner message={error} />
+          </div>
+        )}
         <SelectField
           label="Page"
           name="page_ID"
@@ -46,7 +51,14 @@ export default function SubjectForm(props: SubjectFormProps) {
           value={values.position}
           onChange={onChange}
         />
-        <TextAreaField label="Content" name="content" value={values.content} onChange={onChange} />
+        <div className="sm:col-span-2">
+          <TextAreaField
+            label="Content"
+            name="content"
+            value={values.content}
+            onChange={onChange}
+          />
+        </div>
         <SelectField
           label="Status"
           name="status"
@@ -54,16 +66,20 @@ export default function SubjectForm(props: SubjectFormProps) {
           onChange={onChange}
           options={['draft', 'published', 'archived']}
         />
-        <CheckboxField
-          label="Visible"
-          name="visible"
-          checked={values.visible}
-          onChange={onChange}
-        />
-        {error && <ErrorBanner message={error} />}
-        <Button type="submit" disabled={saving}>
-          {saving ? 'Saving...' : 'Save'}
-        </Button>
+        <div className="sm:col-span-2">
+          <CheckboxField
+            label="Visible"
+            name="visible"
+            checked={values.visible}
+            onChange={onChange}
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <Button type="submit" disabled={saving}>
+            {saving ? 'Saving...' : 'Save'}
+          </Button>
+        </div>
       </form>
     </FormCard>
   );

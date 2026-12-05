@@ -24,7 +24,12 @@ export default function PageForm(props: PageFormProps) {
 
   return (
     <FormCard>
-      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+        {error && (
+          <div className="sm:col-span-2">
+            <ErrorBanner message={error} />
+          </div>
+        )}
         {!isCore && (
           <SelectField
             label="Parent page"
@@ -70,16 +75,20 @@ export default function PageForm(props: PageFormProps) {
           onChange={onChange}
           options={['draft', 'published', 'archived']}
         />
-        <CheckboxField
-          label="Visible"
-          name="visible"
-          checked={values.visible}
-          onChange={onChange}
-        />
-        {error && <ErrorBanner message={error} />}
-        <Button type="submit" disabled={saving}>
-          {saving ? 'Saving...' : 'Save'}
-        </Button>
+        <div className="sm:col-span-2">
+          <CheckboxField
+            label="Visible"
+            name="visible"
+            checked={values.visible}
+            onChange={onChange}
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <Button type="submit" disabled={saving}>
+            {saving ? 'Saving...' : 'Save'}
+          </Button>
+        </div>
       </form>
     </FormCard>
   );
