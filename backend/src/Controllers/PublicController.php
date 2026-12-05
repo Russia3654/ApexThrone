@@ -65,7 +65,7 @@ final class PublicController
             'slug' => $page['slug'],
             'subjects' => $subject,
             'subpages' => $subpages,
-            'parent' => $parent === null ? null : [ 'menu_name' => $parent['menu_name'], 'slug' => $parent['slug']]
+            'parent' => $parent === null ? null : ['menu_name' => $parent['menu_name'], 'slug' => $parent['slug']]
         ]]);
     }
 
@@ -83,8 +83,21 @@ final class PublicController
 
     public function tournaments(): void
     {
+        $past = false;
+        if (isset($_GET['past'])) {
+            if ($_GET['past'] !== '1') {
+                Response::error('Bad filter', 400);
+                return;
+            }
+            $past = true;
+        }
+
+        $dateCondition = $past ? '<' : '>=';
+        $direction = $past ? 'DESC' : 'ASC';
+        $limit = $past ? 'LIMIT 10' : '';
+
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r JOIN teams tm ON tm.ID = r.team_ID WHERE r.tournament_ID = t.ID AND tm.status = 'approved') AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date >= CURDATE() ORDER BY t.start_date ASC");
+        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r JOIN teams tm ON tm.ID = r.team_ID WHERE r.tournament_ID = t.ID AND tm.status = 'approved') AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date $dateCondition CURDATE() ORDER BY t.start_date $direction $limit");
         $rows = $query_search->fetch_all(MYSQLI_ASSOC);
         foreach ($rows as $i => $value) {
             $rows[$i]['id'] = (int) $value['id'];
