@@ -17,10 +17,8 @@ export default function AdminUserMenu() {
           Sign out failed. Try again.
         </p>
       )}
-      <span className="text-ink-muted">
-        {state.admin.first_name} {state.admin.last_name}
-      </span>
-      <Button variant="danger" onClick={handleSignOut} disabled={busy}>
+      <span className="text-ink-muted">{state.admin.username}</span>
+      <Button variant="primaryOutline" onClick={handleSignOut} disabled={busy}>
         Sign out
       </Button>
     </div>

@@ -8,7 +8,7 @@ type SubpageListProps = {
 export default function SubpageList({ subpages }: SubpageListProps) {
   return (
     <nav aria-label="Subpages">
-      <ul className="flex flex-wrap gap-3">
+      <ul className="flex flex-wrap gap-2">
         {subpages.map((item) => (
           <li key={item.slug}>
             <Link

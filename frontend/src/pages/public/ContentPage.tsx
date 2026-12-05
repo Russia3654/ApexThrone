@@ -4,6 +4,7 @@ import stage from '../../assets/art/photo-stage.jpg';
 import watchParty from '../../assets/art/photo-watch-party.jpg';
 import CtaCard from '../../components/ui/Content/CtaCard';
 import PageHero from '../../components/ui/Content/PageHero';
+import StateMessage from '../../components/ui/Content/StateMessage';
 import SubjectIcon from '../../components/ui/Content/SubjectIcon';
 import SubjectSection from '../../components/ui/Content/SubjectSection';
 import SubpageList from '../../components/ui/Content/SubpageList';
@@ -22,21 +23,13 @@ export default function ContentPage() {
   const { state: user } = useUserAuth();
 
   if (result.status === 'loading') {
-    return (
-      <p role="status" className="text-ink-muted">
-        Loading page...
-      </p>
-    );
+    return <StateMessage kind="loading" label="Loading page..." />;
   }
   if (result.status === 'notFound') {
     return <NotFound />;
   }
   if (result.status === 'error') {
-    return (
-      <p role="alert" className="text-crimson">
-        The page could not be loaded. Please reload.
-      </p>
-    );
+    return <StateMessage kind="error" message="The page could not be loaded. Please reload." />;
   }
 
   const { page } = result;

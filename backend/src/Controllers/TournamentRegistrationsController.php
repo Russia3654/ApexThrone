@@ -108,4 +108,23 @@ final class TournamentRegistrationsController
             throw $e;
         }
     }
+
+    public function mine(): void 
+    {
+        $userID = (new UserGuard())->require($this->config);
+        if ($userID === null) {
+            return;
+        }
+        $mysqli = (new Database($this->config))->connection();
+        $query_search = $mysqli->prepare("SELECT t.ID AS tournament_id, t.name AS tournament_name, g.name AS game_name, t.start_date, te.ID AS team_id, te.name AS team_name FROM team_members tm JOIN teams te ON te.ID = tm.team_ID JOIN tournament_registrations tr ON tr.team_ID = te.ID JOIN tournaments t ON t.ID = tr.tournament_ID JOIN games g ON g.ID = t.game_ID WHERE tm.user_ID = ? AND t.status = 'published' ORDER BY t.start_date, te.name");
+        $query_search->bind_param('i', $userID);
+        $query_search->execute();
+        $registrations = $query_search->get_result()->fetch_all(MYSQLI_ASSOC);
+        foreach ($registrations as $i => $value) {
+            $registrations[$i]['tournament_id'] = (int) $value['tournament_id'];
+            $registrations[$i]['team_id'] = (int) $value['team_id'];
+        }
+
+        Response::json(['registrations' => $registrations]);
+    }
 }

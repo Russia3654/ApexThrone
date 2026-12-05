@@ -1,15 +1,17 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import CredentialsForm from '../../components/ui/Forms/CredentialsForm';
 import BackLink from '../../components/ui/Links/BackLink';
 import { useUserAuth } from '../../hooks/useUserAuth';
 import { useUserForm } from '../../hooks/useUserForm';
+import { nextQuery, safeNext } from '../../utils/nextPath';
 
 export default function Login() {
   const { state } = useUserAuth();
   const form = useUserForm('login');
+  const next = safeNext(useSearchParams()[0].get('next'));
 
   if (state.status === 'authenticated') {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={next} replace />;
   }
 
   return (
@@ -20,8 +22,7 @@ export default function Login() {
       passwordAutoComplete="current-password"
       form={form}
     >
-      <BackLink to="/register">No account yet? Create one</BackLink>
-      <BackLink to="/admin/login">Admin sign in</BackLink>
+      <BackLink to={`/register${nextQuery(next)}`}>No account yet? Create one</BackLink>
     </CredentialsForm>
   );
 }

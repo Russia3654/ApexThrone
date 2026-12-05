@@ -1,8 +1,10 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { deleteSubject } from '../../../../api/adminSubjectsApi';
 import Button from '../../../../components/ui/Buttons/Button';
+import ErrorBanner from '../../../../components/ui/Dashboard/ErrorBanner';
+import FormCard from '../../../../components/ui/Dashboard/FormCard';
+import LinkButton from '../../../../components/ui/Links/LinkButton';
 import PageHeader from '../../../../components/ui/Dashboard/PageHeader';
-import SubjectDetails from '../../../../components/ui/Dashboard/SubjectDetails';
 import { useAdminSubject } from '../../../../hooks/useAdminSubject';
 import { useDeleteAction } from '../../../../hooks/useDeleteAction';
 
@@ -28,18 +30,23 @@ const SubjectDelete = () => {
         </p>
       )}
       {state.status === 'ready' && (
-        <>
-          <SubjectDetails item={state.item} />
-          <p>Are you sure that you want to delete this subject? This cannot be undone.</p>
-          {error && (
-            <p role="alert" className="text-crimson">
-              {error}
+        <FormCard tone="danger">
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold">{`Delete "${state.item.subject.menu_name}"?`}</h2>
+            <p>
+              This subject will be removed from its page. <strong>This cannot be undone.</strong>
             </p>
-          )}
-          <Button variant="danger" onClick={handleDelete} disabled={deleting}>
-            {deleting ? 'Deleting...' : 'Delete Subject'}
-          </Button>
-        </>
+            {error && <ErrorBanner message={error} />}
+            <div className="flex gap-3">
+              <Button variant="danger" onClick={handleDelete} disabled={deleting}>
+                {deleting ? 'Deleting...' : 'Yes, delete'}
+              </Button>
+              <LinkButton to="/admin/subjects" variant="primaryOutline">
+                Cancel
+              </LinkButton>
+            </div>
+          </div>
+        </FormCard>
       )}
     </div>
   );

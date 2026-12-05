@@ -92,8 +92,8 @@ test('setTeamStatus posts the decision for that team', async () => {
 
 test('getTeamMembers asks for the team and returns its members', async () => {
   const members = [
-    { id: 1, username: 'ana', role: 'captain' },
-    { id: 2, username: 'ben', role: 'player' },
+    { id: 1, username: 'ana', role: 'captain', label: null },
+    { id: 2, username: 'ben', role: 'player', label: 'Ben' },
   ];
   serverAnswers(200, {
     team: { id: 3, name: 'Wolves', status: 'approved', game_name: 'Valorant' },

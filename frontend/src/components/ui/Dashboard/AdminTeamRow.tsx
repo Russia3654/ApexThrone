@@ -39,24 +39,28 @@ export default function AdminTeamRow({ team, busy, onDecide }: AdminTeamRowProps
       <td className={CELL}>{TEAM_STATUS_LABELS[team.status]}</td>
       <td className={CELL}>
         <div className="flex gap-2">
-          <Button
-            small
-            variant="primaryOutline"
-            label={`Approve ${team.name}`}
-            disabled={busy || team.status === 'approved'}
-            onClick={handleApprove}
-          >
-            Approve
-          </Button>
-          <Button
-            small
-            variant="dangerOutline"
-            label={confirming ? `Confirm reject ${team.name}` : `Reject ${team.name}`}
-            disabled={busy || team.status === 'rejected'}
-            onClick={handleReject}
-          >
-            {confirming ? 'Confirm' : 'Reject'}
-          </Button>
+          {team.status !== 'approved' && (
+            <Button
+              small
+              variant="primaryOutline"
+              label={`Approve ${team.name}`}
+              disabled={busy}
+              onClick={handleApprove}
+            >
+              Approve
+            </Button>
+          )}
+          {team.status !== 'rejected' && (
+            <Button
+              small
+              variant="dangerOutline"
+              label={confirming ? `Confirm reject ${team.name}` : `Reject ${team.name}`}
+              disabled={busy}
+              onClick={handleReject}
+            >
+              {confirming ? 'Confirm' : 'Reject'}
+            </Button>
+          )}
           {confirming && (
             <Button
               small

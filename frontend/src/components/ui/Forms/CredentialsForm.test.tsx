@@ -34,6 +34,13 @@ test('shows a heading, two labelled fields and the footer', () => {
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
+test('an error shows in the red banner with its text', () => {
+  renderForm({ error: 'Wrong username or password' });
+
+  expect(screen.getByRole('alert')).toHaveTextContent('Wrong username or password');
+  expect(screen.getByRole('button', { name: 'Register' })).toBeEnabled();
+});
+
 test('submitting the form calls the handler', () => {
   const { handleSubmit } = renderForm();
 

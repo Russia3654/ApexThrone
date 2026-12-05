@@ -22,15 +22,18 @@ const TextField = ({
   onChange,
 }: TextFieldProps) => {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={`flex flex-col gap-1 ${disabled ? 'opacity-60' : ''}`}>
       <label
-        className="font-display text-xs uppercase tracking-widest text-ink-muted"
+        className="flex items-center gap-2 font-display text-sm uppercase tracking-widest text-ink-muted"
         htmlFor={name}
       >
         {label}
+        {disabled && (
+          <span className="bg-white/10 px-1.5 text-xs font-bold tracking-widest">Locked</span>
+        )}
       </label>
       <input
-        className="border border-surface-2 bg-bg px-3 py-2 text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        className="border border-surface-2 bg-bg px-3 py-2 text-ink [color-scheme:dark] placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
         id={name}
         name={name}
         value={value}

@@ -32,6 +32,7 @@ export default function TournamentEditor() {
           saving={saving}
           onChange={handleChange}
           onSubmit={handleSubmit}
+          onCancel={() => navigate('/admin/tournaments')}
         />
       )}
     </div>

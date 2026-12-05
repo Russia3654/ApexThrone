@@ -32,6 +32,7 @@ export default function SubjectEditor() {
           saving={saving}
           onChange={handleChange}
           onSubmit={handleSubmit}
+          onCancel={() => navigate('/admin/subjects')}
         />
       )}
     </div>

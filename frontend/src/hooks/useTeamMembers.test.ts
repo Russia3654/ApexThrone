@@ -8,8 +8,8 @@ jest.mock('../api/teamsApi');
 const getMembersMock = getTeamMembers as jest.MockedFunction<typeof getTeamMembers>;
 
 const members = [
-  { id: 1, username: 'ana', role: 'captain' as const },
-  { id: 2, username: 'ben', role: 'player' as const },
+  { id: 1, username: 'ana', role: 'captain' as const, label: null },
+  { id: 2, username: 'ben', role: 'player' as const, label: 'Ben' },
 ];
 
 test('loads, then holds the members of the team', async () => {

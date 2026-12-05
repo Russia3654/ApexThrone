@@ -1,6 +1,15 @@
+import { ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { InvitationState } from '../../../hooks/useInvitation';
 import InvitationView from './InvitationView';
+
+jest.mock('react-router-dom', () => {
+  const { createElement } = jest.requireActual('react');
+  return {
+    Link: ({ to, children, className }: { to: string; children: ReactNode; className?: string }) =>
+      createElement('a', { href: to, className }, children),
+  };
+});
 
 const ready: InvitationState = {
   status: 'ready',
@@ -45,6 +54,16 @@ test('shows the team, the game and the label, and a signed-in user can join', ()
   expect(screen.getByText('Valorant, invitation for Alex')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Join this team' }));
   expect(onJoin).toHaveBeenCalledTimes(1);
+});
+
+test('a game without a picture still shows the invitation', () => {
+  show({
+    status: 'ready',
+    invitation: { ...ready.invitation, game_name: 'Chess' },
+  });
+
+  expect(screen.getByRole('heading', { name: 'Wolves' })).toBeInTheDocument();
+  expect(screen.getByText('Chess, invitation for Alex')).toBeInTheDocument();
 });
 
 test('a visitor without an account sees no join button', () => {

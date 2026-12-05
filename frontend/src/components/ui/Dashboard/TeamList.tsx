@@ -1,26 +1,21 @@
 import { MyTeamsState } from '../../../hooks/useMyTeams';
+import StateMessage from '../Content/StateMessage';
 import TeamCard from './TeamCard';
 
 export default function TeamList({ state }: { state: MyTeamsState }) {
   if (state.status === 'loading') {
-    return (
-      <p role="status" className="text-ink-muted">
-        Loading your teams...
-      </p>
-    );
+    return <StateMessage kind="loading" label="Loading your teams..." cards={2} />;
   }
   if (state.status === 'error') {
-    return (
-      <p role="alert" className="text-crimson">
-        {state.message}
-      </p>
-    );
+    return <StateMessage kind="error" message={state.message} />;
   }
   if (state.teams.length === 0) {
     return (
-      <p className="text-ink-muted">
-        You are not in a team yet. Create one, or ask your captain for an invite link.
-      </p>
+      <StateMessage
+        kind="empty"
+        title="No team yet"
+        text="You are not in a team yet. Create one, or ask your captain for an invite link."
+      />
     );
   }
   return (

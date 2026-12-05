@@ -27,6 +27,7 @@ function show({ error = null, saving = false, onSubmit = jest.fn() }: Props = {}
       error={error}
       saving={saving}
       onChange={jest.fn()}
+      onCancel={jest.fn()}
       onSubmit={(event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         onSubmit();

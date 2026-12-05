@@ -187,7 +187,7 @@ final class TeamsController
             return;
         }
 
-        $query_search = $mysqli->prepare("SELECT u.ID AS id, u.username, m.role FROM team_members m JOIN users u ON u.ID = m.user_ID WHERE m.team_ID = ? ORDER BY m.role = 'captain' DESC, u.username");
+        $query_search = $mysqli->prepare("SELECT u.ID AS id, u.username, m.role, m.label FROM team_members m JOIN users u ON u.ID = m.user_ID WHERE m.team_ID = ? ORDER BY m.role = 'captain' DESC, u.username");
         $query_search->bind_param("i", $id);
         $query_search->execute();
         $members = $query_search->get_result()->fetch_all(MYSQLI_ASSOC);

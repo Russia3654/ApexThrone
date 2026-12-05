@@ -5,13 +5,14 @@ type SectionTitleProps = {
   accent: string;
 };
 
+// Left aligned: a short label over the title.
 export default function SectionTitle({ id, eyebrow, title, accent }: SectionTitleProps) {
   return (
-    <div className="space-y-2 text-center">
-      <p className="font-display text-sm font-bold uppercase tracking-[0.4em] text-crimson">
+    <div className="space-y-2">
+      <p className="font-display text-sm font-bold uppercase tracking-[0.3em] text-gold">
         {eyebrow}
       </p>
-      <h2 id={id} className="text-4xl font-bold md:text-5xl">
+      <h2 id={id} className="text-3xl font-bold md:text-5xl">
         {title} <span className="text-gold">{accent}</span>
       </h2>
     </div>

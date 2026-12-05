@@ -23,7 +23,15 @@ export default function MemberList({ state }: { state: TeamMembersState }) {
     <ul className="flex flex-col gap-2">
       {state.members.map((member) => (
         <li key={member.id} className="flex items-center justify-between gap-3 bg-bg px-3 py-2">
-          <span>{member.username}</span>
+          <span>
+            {member.label !== null ? (
+              <>
+                {member.label} <span className="text-ink-muted">{`(${member.username})`}</span>
+              </>
+            ) : (
+              member.username
+            )}
+          </span>
           <StatusChip status={member.role === 'captain' ? 'pending' : 'approved'}>
             {member.role}
           </StatusChip>

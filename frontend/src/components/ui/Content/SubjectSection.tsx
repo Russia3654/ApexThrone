@@ -49,7 +49,7 @@ export default function SubjectSection({
   icon,
 }: SubjectSectionProps) {
   const title = (
-    <h2 className="flex items-center gap-3 font-display text-2xl font-bold uppercase tracking-wider">
+    <h2 className="flex items-center gap-3 font-display text-xl font-bold uppercase tracking-wider">
       {icon}
       {subject.menu_name}
     </h2>

@@ -12,7 +12,7 @@ export default function TournamentCard({ tournament }: { tournament: TournamentS
   });
 
   return (
-    <li className="cut-corners overflow-hidden border border-surface-2 bg-surface">
+    <li className="cut-corners lift overflow-hidden border-t-2 border-gold bg-surface">
       <img
         src={gameBanner(tournament.game_name)}
         alt=""
@@ -22,7 +22,7 @@ export default function TournamentCard({ tournament }: { tournament: TournamentS
         <div className="flex items-center gap-4">
           <div
             aria-hidden="true"
-            className="min-w-[4rem] text-center font-display text-4xl font-bold leading-none text-gold"
+            className="min-w-[4rem] text-center font-display text-3xl font-bold leading-none text-gold"
           >
             {day}
             <span className="block text-sm uppercase tracking-widest text-ink">{shortMonth}</span>

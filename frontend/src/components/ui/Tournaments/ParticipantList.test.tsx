@@ -8,6 +8,7 @@ test('lists every registered team in order, with its position', () => {
         { id: 1, name: 'Wolves' },
         { id: 2, name: 'Lions' },
       ]}
+      max={2}
     />,
   );
 
@@ -18,14 +19,33 @@ test('lists every registered team in order, with its position', () => {
 });
 
 test('says so when no team has registered', () => {
-  render(<ParticipantList teams={[]} />);
+  render(<ParticipantList teams={[]} max={8} />);
 
-  expect(screen.getByText('No team has registered yet.')).toBeInTheDocument();
+  expect(screen.getByText('Be the first team to register.')).toBeInTheDocument();
   expect(screen.queryByRole('list')).not.toBeInTheDocument();
 });
 
 test('shows a team name as plain text, never as HTML', () => {
-  render(<ParticipantList teams={[{ id: 3, name: '<b>Hack</b>' }]} />);
+  render(<ParticipantList teams={[{ id: 3, name: '<b>Hack</b>' }]} max={8} />);
 
   expect(screen.getByText('<b>Hack</b>')).toBeInTheDocument();
+});
+
+test('shows one open slot, hidden from screen readers', () => {
+  render(<ParticipantList teams={[{ id: 1, name: 'Wolves' }]} max={16} />);
+
+  expect(screen.getAllByText('Open slot', { ignore: 'x' })).toHaveLength(1);
+  expect(screen.getAllByRole('listitem')).toHaveLength(1);
+});
+
+test('shows no open slot when the tournament is full', () => {
+  render(<ParticipantList teams={[{ id: 1, name: 'Wolves' }]} max={1} />);
+
+  expect(screen.queryByText('Open slot')).not.toBeInTheDocument();
+});
+
+test('shows how many teams of the maximum are registered', () => {
+  render(<ParticipantList teams={[{ id: 1, name: 'Wolves' }]} max={16} />);
+
+  expect(screen.getByText('1 / 16')).toBeInTheDocument();
 });

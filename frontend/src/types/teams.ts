@@ -19,7 +19,8 @@ export type MyTeam = TeamSummary & {
   team_size: number;
   role: TeamRole;
 };
-export type TeamMember = { id: number; username: string; role: TeamRole };
+// label: the name the captain gave in the invitation; null for the captain and for old rows
+export type TeamMember = { id: number; username: string; role: TeamRole; label: string | null };
 export type TeamMembersResponse = {
   team: TeamSummary & { game_name: string };
   members: TeamMember[];
