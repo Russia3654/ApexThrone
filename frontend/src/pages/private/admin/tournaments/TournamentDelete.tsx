@@ -1,11 +1,12 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { deleteTournament } from '../../../../api/adminTournamentsApi';
 import Button from '../../../../components/ui/Buttons/Button';
-import DetailsList from '../../../../components/ui/Dashboard/DetailsList';
+import ErrorBanner from '../../../../components/ui/Dashboard/ErrorBanner';
+import FormCard from '../../../../components/ui/Dashboard/FormCard';
+import LinkButton from '../../../../components/ui/Links/LinkButton';
 import PageHeader from '../../../../components/ui/Dashboard/PageHeader';
 import { useAdminTournament } from '../../../../hooks/useAdminTournament';
 import { useDeleteAction } from '../../../../hooks/useDeleteAction';
-import { formatDate } from '../../../../utils/formatDate';
 
 export default function TournamentDelete() {
   const { id } = useParams();
@@ -30,27 +31,23 @@ export default function TournamentDelete() {
         </p>
       )}
       {state.status === 'ready' && (
-        <>
-          <DetailsList
-            rows={[
-              ['Name', state.tournament.name],
-              ['Start date', formatDate(state.tournament.start_date)],
-              ['Maximum teams', state.tournament.max_teams],
-              ['Status', state.tournament.status],
-            ]}
-          />
-          <p>
-            Deleting this tournament also removes its team registrations. This cannot be undone.
-          </p>
-          {error && (
-            <p role="alert" className="text-crimson">
-              {error}
+        <FormCard tone="danger">
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">{`Delete "${state.tournament.name}"?`}</h2>
+            <p>
+              Its team registrations are removed too. <strong>This cannot be undone.</strong>
             </p>
-          )}
-          <Button variant="danger" onClick={handleDelete} disabled={deleting}>
-            {deleting ? 'Deleting...' : 'Delete tournament'}
-          </Button>
-        </>
+            {error && <ErrorBanner message={error} />}
+            <div className="flex gap-3">
+              <Button variant="danger" onClick={handleDelete} disabled={deleting}>
+                {deleting ? 'Deleting...' : 'Yes, delete'}
+              </Button>
+              <LinkButton to="/admin/tournaments" variant="primaryOutline">
+                Cancel
+              </LinkButton>
+            </div>
+          </div>
+        </FormCard>
       )}
     </div>
   );
