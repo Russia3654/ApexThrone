@@ -13,7 +13,9 @@ Nothing here is wired into components yet. No credits needed: all drawn from scr
 | `banner-neutral.svg`           | ~1.4 KB | Fallback when the game has no banner                                                                |
 | `hero-bg-v2.svg`               | ~2.6 KB | Drop-in replacement for `assets/hero-bg.svg` (same 1600x900 viewBox); also usable as About backdrop |
 | `logo-128.png`                 | 18 KB   | Navbar logo (shown at 64 px, so 2x for sharp screens)                                               |
-| `logo-192.png`                 | 35 KB   | Larger uses (footer, login card, favicon source)                                                    |
+| `logo-192.png`                 | 35 KB   | Larger uses (footer, login card); also replaces `public/logo192.png`                                |
+| `icon-512.png`                 | 201 KB  | Replaces `public/logo512.png` (React atom today)                                                    |
+| `favicon.ico`                  | 4 KB    | Replaces `public/favicon.ico` (48 px)                                                               |
 
 All banners are 1200x600 (2:1). Content sits on the right, bottom fades to dark so card text stays readable.
 
@@ -47,3 +49,15 @@ Original `ApexThrone.png`: 500x500 RGBA, 232 KB, shown at 64 px. Wasteful (~12x 
 | `photo-watch-party.jpg` | 270 KB | Les Taylor, Unsplash (photo `yyXZsbY4ZOA`)    | Not used yet (Tournaments page later)             |
 
 Warning: `photo-stage.jpg` shows a Dota 2 logo and event branding on the screens. Keep it dark and behind the text, or swap it for `photo-dim-room.jpg`. Add a "Photos: Unsplash" line in the footer.
+
+## Game photos (Unsplash, free licence, 800 px wide, no game logos or screenshots)
+
+| File                | Size  | Credit (Unsplash photo id)           | Game tile         |
+| ------------------- | ----- | ------------------------------------ | ----------------- |
+| `game-valorant.jpg` | 42 KB | Michelle Ding (`sfKigQv7viY`)        | Valorant          |
+| `game-lol.jpg`      | 56 KB | Christopher Farrugia (`2yQtqBqzDRo`) | League of Legends |
+| `game-cs2.jpg`      | 38 KB | Michelle Ding (`50uD7HzOLW8`)        | Counter-Strike 2  |
+| `game-dota2.jpg`    | 77 KB | sdl sanjaya (`2rQoMZLVXHc`)          | Dota 2            |
+| `game-fortnite.jpg` | 33 KB | Michael Marais (`7XEwZIM6mf0`)       | Fortnite          |
+
+Used as the tile background; the matching `banner-*.svg` sits on top with `mix-blend-mode: screen` (opacity .85) so each tile keeps its accent colour, then a dark gradient from the bottom for the text.

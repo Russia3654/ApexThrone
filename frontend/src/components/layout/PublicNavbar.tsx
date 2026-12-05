@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { NavItem } from '../../types/ui';
 import LinkButton from '../ui/Links/LinkButton';
-import logo from '../../assets/ApexThrone.png';
+import logo from '../../assets/art/logo-128.png';
 import { useRef, useState, KeyboardEvent } from 'react';
 
 const BASE =
