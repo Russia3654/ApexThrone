@@ -122,7 +122,7 @@ final class InvitationsController
                 Response::error('Invitation not found', 404);
                 return;
             }
-            if (!TeamMembers::add($mysqli, (int) $invitation['team_ID'], $userID, 'player')) {
+            if (!TeamMembers::add($mysqli, (int) $invitation['team_ID'], $userID, 'player', $invitation['label'])) {
                 $mysqli->rollback();
                 Response::error('Team is full', 409);
                 return;
