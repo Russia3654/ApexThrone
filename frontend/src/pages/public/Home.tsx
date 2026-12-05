@@ -1,3 +1,4 @@
+import Ticker from '../../components/ui/Home/Ticker';
 import Hero from '../../components/ui/Home/Hero';
 import HowItWorks from '../../components/ui/Home/HowItWorks';
 import SectionTitle from '../../components/ui/Home/SectionTitle';
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <div className="space-y-24 pb-24">
       <Hero />
+      <Ticker names={games.status === 'ready' ? games.games.map((game) => game.name) : []} />
       <div className="mx-auto w-full max-w-6xl space-y-24 px-6">
         <HowItWorks />
         <GamesSection state={games} />
@@ -21,7 +23,7 @@ export default function Home() {
           aria-labelledby="cta-title"
           className="cut-corners space-y-8 bg-gradient-to-r from-surface-2 via-surface to-surface-2 px-6 py-16 text-center"
         >
-          <SectionTitle id="cta-title" eyebrow="Your move" title="Ready to" accent="compete?" />
+          <SectionTitle id="cta-title" eyebrow="Ready?" title="Your team. Your" accent="throne." />
           <LinkButton to="/register">Create your account</LinkButton>
         </section>
       </div>
