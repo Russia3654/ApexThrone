@@ -25,7 +25,7 @@ export default function Invite() {
       />
       {state.status === 'ready' && auth.status === 'anonymous' && (
         <section className="cut-corners flex flex-col items-start gap-3 border-t-2 border-surface-2 bg-surface p-8">
-          <h2 className="text-2xl font-bold">Sign in to join</h2>
+          <h2 className="text-xl font-bold">Sign in to join</h2>
           <p className="text-ink-muted">
             Sign in or create an account and you will come straight back here to join.
           </p>

@@ -9,7 +9,7 @@ export default function NotFound() {
       >
         404
       </p>
-      <h1 className="text-4xl font-bold">Page not found</h1>
+      <h1 className="text-3xl font-bold">Page not found</h1>
       <p className="text-ink-muted">This page does not exist.</p>
       <p className="text-ink-muted">Check the address or go back.</p>
       <div className="flex flex-wrap justify-center gap-4">
