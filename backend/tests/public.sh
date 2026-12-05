@@ -139,6 +139,7 @@ for key in id ID parent_ID status visible position max_element created_at update
     if echo "$subpages" | grep -qF "\"$key\":"; then leaks=1; fi
 done
 check 'a listed subpage exposes only menu_name and slug' "$([ -n "$subpages" ] && [ "$leaks" = 0 ] && echo 1 || echo 0)"
+check 'a core page has "parent":null' "$(has '"parent":null')"
 
 # ---- 3. one subpage with its subjects
 visit "/page?slug=$slug_a"
@@ -147,6 +148,13 @@ check 'page returns a "page" object' "$(has '"page":{')"
 check 'page gives its menu_name' "$(has '"menu_name":"Pub A"')"
 check 'page gives its slug' "$(has "\"slug\":\"$slug_a\"")"
 check 'a subpage has an empty "subpages" list' "$(has '"subpages":[]')"
+parent=$(grep -Eo '"parent":\{[^}]*\}' "$body")
+check 'a subpage names its parent (menu_name and slug "about")' "$([ -n "$parent" ] && echo "$parent" | grep -qF '"menu_name":' && echo "$parent" | grep -qF '"slug":"about"' && echo 1 || echo 0)"
+leaks=0
+for key in id ID parent_ID status visible position max_element; do
+    if echo "$parent" | grep -qF "\"$key\":"; then leaks=1; fi
+done
+check 'the parent exposes only menu_name and slug' "$([ -n "$parent" ] && [ "$leaks" = 0 ] && echo 1 || echo 0)"
 check 'page contains the published subjects' "$([ "$(has 'Shown first')" = 1 ] && [ "$(has 'Shown second')" = 1 ] && echo 1 || echo 0)"
 check 'subjects carry their content' "$(has '"content":"Content of Shown first"')"
 check 'subjects carry a numeric "id"' "$(grep -Eq '"id":[0-9]+' "$body" && echo 1 || echo 0)"

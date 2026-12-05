@@ -107,6 +107,36 @@ check 'no password or hash is sent' "$([ "$code" = 200 ] && ! grep -Eq 'password
 request "$jar2" GET /user/teams
 check 'another user does not see it' "$(has '"teams":[]')"
 
+# ---- 6. the members of a team (only for its members)
+request "$jar" GET /user/teams
+my_team=$(grep -Eo '"id":[0-9]+' "$body" | head -1 | cut -d: -f2)
+check 'setup: the owner knows the id of the team' "$([ -n "$my_team" ] && echo 1 || echo 0)"
+request '' GET "/user/team?id=$my_team"
+check 'team members without a login answers 401' "$(status_is 401)"
+request "$jar" GET "/user/team?id=$my_team"
+check 'a member gets the team: 200' "$(status_is 200)"
+check 'it returns the team name' "$(has "\"name\":\"$team_name\"")"
+check 'it returns a "members" list' "$(has '"members":[')"
+check 'the creator is listed with his username' "$(has "\"username\":\"$owner\"")"
+check 'and as captain' "$(has '"role":"captain"')"
+check 'the member id is a number, not text' "$(grep -Eq '"members":\[\{"id":[0-9]+,' "$body" && echo 1 || echo 0)"
+members_part=$(grep -Eo '"members":\[.*\]' "$body")
+leaks=0
+for key in password password_hash email created_at user_ID team_ID; do
+    if echo "$members_part" | grep -qF "\"$key\":"; then leaks=1; fi
+done
+check 'a member exposes only id, username and role' "$([ -n "$members_part" ] && [ "$leaks" = 0 ] && echo 1 || echo 0)"
+check 'no password or hash anywhere in the answer' "$([ "$code" = 200 ] && ! grep -Eq 'password|\$2y\$' "$body" && echo 1 || echo 0)"
+request "$jar2" GET "/user/team?id=$my_team"
+check 'a user who is not in the team gets 403' "$(status_is 403)"
+check 'and no member is leaked' "$([ "$(has "$owner")" = 0 ] && echo 1 || echo 0)"
+request "$jar" GET '/user/team?id=999999999'
+check 'an unknown team answers 404' "$(status_is 404)"
+request "$jar" GET '/user/team?id=abc'
+check 'id "abc" answers 400' "$(status_is 400)"
+request "$jar" GET '/user/team'
+check 'no id answers 400' "$(status_is 400)"
+
 request "$jar" POST /user/logout
 request "$jar" GET /user/teams
 check 'after logout my teams answers 401' "$(status_is 401)"
