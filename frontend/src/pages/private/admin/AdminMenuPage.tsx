@@ -13,6 +13,7 @@ const AdminMenuPage = () => {
       <AdminSummary state={summary} />
       <nav aria-label="Shortcuts" className="flex flex-wrap gap-4">
         <LinkButton to="/admin/teams">Review teams</LinkButton>
+        <LinkButton to="/admin/tournaments">Manage tournaments</LinkButton>
         <LinkButton to="/admin/pages">Edit pages</LinkButton>
         <LinkButton to="/admin/subjects">Edit subjects</LinkButton>
       </nav>

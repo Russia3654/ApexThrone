@@ -26,6 +26,7 @@ import Dashboard from '../pages/private/Dashboard';
 import RequireUser from './RequireUser';
 import AdminTeams from '../pages/private/admin/teams/AdminTeams';
 import TournamentPage from '../pages/public/TournamentPage';
+import AdminTournaments from '../pages/private/admin/tournaments/AdminTournaments';
 
 const router = createBrowserRouter([
   {
@@ -76,6 +77,8 @@ const router = createBrowserRouter([
               { path: 'pages/:id/delete', element: <PageDelete /> },
               // teams route
               { path: 'teams', element: <AdminTeams /> },
+              // tournaments route
+              { path: 'tournaments', element: <AdminTournaments /> },
             ],
           },
         ],
