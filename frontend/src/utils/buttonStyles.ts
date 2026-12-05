@@ -6,4 +6,8 @@ export const BASE =
 export const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-gold hover:shadow-glow-gold',
   danger: 'bg-crimson hover:shadow-glow-red',
+  dangerOutline: 'border-2 border-crimson !text-ink hover:bg-crimson/20',
 };
+
+// Small size, used inside tables.
+export const SMALL = '!px-4 !py-1.5 text-sm';
