@@ -5,6 +5,7 @@ export const BASE =
 
 export const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-gold hover:shadow-glow-gold',
+  primaryOutline: 'border-2 border-gold !text-ink hover:bg-gold/20',
   danger: 'bg-crimson hover:shadow-glow-red',
   dangerOutline: 'border-2 border-crimson !text-ink hover:bg-crimson/20',
 };

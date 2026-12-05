@@ -41,6 +41,7 @@ export default function AdminTeamRow({ team, busy, onDecide }: AdminTeamRowProps
         <div className="flex gap-2">
           <Button
             small
+            variant="primaryOutline"
             label={`Approve ${team.name}`}
             disabled={busy || team.status === 'approved'}
             onClick={handleApprove}
