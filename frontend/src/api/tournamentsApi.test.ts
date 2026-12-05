@@ -1,4 +1,4 @@
-import { getTournament, getTournaments, registerTeam } from './tournamentsApi';
+import { getMyRegistrations, getTournament, getTournaments, registerTeam } from './tournamentsApi';
 
 const fetchMock = jest.fn();
 
@@ -85,4 +85,29 @@ test('registerTeam passes on the reason it was refused', async () => {
     status: 409,
     message: 'Tournament is full',
   });
+});
+
+test('getTournaments(true) asks for the past tournaments', async () => {
+  serverAnswers(200, { tournaments: [] });
+
+  await getTournaments(true);
+
+  expect(fetchMock).toHaveBeenCalledWith('/api/tournaments?past=1');
+});
+
+test('getMyRegistrations returns the registrations of my teams', async () => {
+  const registrations = [
+    {
+      tournament_id: 1,
+      tournament_name: 'Spring Cup',
+      game_name: 'Valorant',
+      start_date: '2031-01-01',
+      team_id: 3,
+      team_name: 'Wolves',
+    },
+  ];
+  serverAnswers(200, { registrations });
+
+  await expect(getMyRegistrations()).resolves.toEqual(registrations);
+  expect(fetchMock).toHaveBeenCalledWith('/api/user/tournaments');
 });

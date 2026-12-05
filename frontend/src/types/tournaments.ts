@@ -21,6 +21,17 @@ export type TournamentSummary = {
   max_teams: number;
   registered_count: number;
 };
+// One row of "my tournaments": a team of mine registered for a tournament (GET /user/tournaments).
+export type MyRegistration = {
+  tournament_id: number;
+  tournament_name: string;
+  game_name: string;
+  start_date: string;
+  team_id: number;
+  team_name: string;
+};
+export type MyRegistrationsResponse = { registrations: MyRegistration[] };
+
 export type TournamentsResponse = { tournaments: TournamentSummary[] };
 
 // A team registered for a tournament (approved teams only, the server decides).

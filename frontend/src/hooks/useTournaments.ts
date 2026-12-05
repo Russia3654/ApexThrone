@@ -7,12 +7,13 @@ export type TournamentsState =
   | { status: 'error'; message: string }
   | { status: 'ready'; tournaments: TournamentSummary[] };
 
-export function useTournaments(): TournamentsState {
+// past = true loads the tournaments that already started.
+export function useTournaments(past = false): TournamentsState {
   const [state, setState] = useState<TournamentsState>({ status: 'loading' });
 
   useEffect(() => {
     let active = true;
-    getTournaments()
+    getTournaments(past)
       .then((tournaments) => {
         if (active) setState({ status: 'ready', tournaments });
       })
@@ -22,7 +23,7 @@ export function useTournaments(): TournamentsState {
     return () => {
       active = false;
     };
-  }, []);
+  }, [past]);
 
   return state;
 }
