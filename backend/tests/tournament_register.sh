@@ -165,8 +165,13 @@ request "$admin" POST "/admin/team/status?id=$t2" '{"status":"rejected"}'
 check 'the admin rejects team 2 after it registered' "$(status_is 200)"
 request '' GET "/tournament?id=$small"
 check 'a rejected team leaves the public list' "$([ "$(has "Test Team 2 $suffix")" = 0 ] && echo 1 || echo 0)"
+check 'and the public count drops to 1' "$(has '"registered_count":1')"
+request '' GET /tournaments
+check 'the list shows the same dropped count for the cup' "$(grep -Eo "\"name\":\"Test Cup Small $suffix\"[^}]*" "$body" | grep -qF '"registered_count":1' && echo 1 || echo 0)"
 approve "$t2"
 check 'team 2 is approved again' "$(status_is 200)"
+request '' GET "/tournament?id=$small"
+check 'and the public count is back to 2' "$(has '"registered_count":2')"
 reg "$captain" "$big" "$t1"
 check 'a team can enter a second tournament: 201' "$(status_is 201)"
 

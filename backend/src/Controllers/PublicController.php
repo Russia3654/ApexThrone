@@ -84,7 +84,7 @@ final class PublicController
     public function tournaments(): void
     {
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date >= CURDATE() ORDER BY t.start_date ASC");
+        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r JOIN teams tm ON tm.ID = r.team_ID WHERE r.tournament_ID = t.ID AND tm.status = 'approved') AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date >= CURDATE() ORDER BY t.start_date ASC");
         $rows = $query_search->fetch_all(MYSQLI_ASSOC);
         foreach ($rows as $i => $value) {
             $rows[$i]['id'] = (int) $value['id'];
@@ -102,7 +102,7 @@ final class PublicController
         }
 
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name, t.game_ID, t.description, t.start_date, t.max_teams, g.name AS game_name, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.ID = ? AND t.status = 'published'");
+        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name, t.game_ID, t.description, t.start_date, t.max_teams, g.name AS game_name, (SELECT COUNT(*) FROM tournament_registrations r JOIN teams tm ON tm.ID = r.team_ID WHERE r.tournament_ID = t.ID AND tm.status = 'approved') AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.ID = ? AND t.status = 'published'");
         $query_search->bind_param('i', $id);
         $query_search->execute();
         $tournament = $query_search->get_result()->fetch_assoc();
