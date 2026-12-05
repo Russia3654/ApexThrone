@@ -9,7 +9,7 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section aria-labelledby="how-title" className="space-y-10">
-      <SectionTitle id="how-title" eyebrow="01 / Three steps" title="How it" accent="works" />
+      <SectionTitle id="how-title" eyebrow="Three steps" title="How it" accent="works" />
       <ol className="divide-y divide-white/10 border-y border-white/10">
         {STEPS.map((step, index) => (
           <li

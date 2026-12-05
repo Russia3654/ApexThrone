@@ -1,16 +1,19 @@
+import OpenForYourTeams from '../../../components/ui/Dashboard/OpenForYourTeams';
 import GettingStarted from '../../../components/ui/Dashboard/GettingStarted';
 import NextTournament from '../../../components/ui/Dashboard/NextTournament';
 import QuickActions from '../../../components/ui/Dashboard/QuickActions';
 import StatCard from '../../../components/ui/Dashboard/StatCard';
 import StateMessage from '../../../components/ui/Content/StateMessage';
+import { useTournaments } from '../../../hooks/useTournaments';
 import { useUserArea } from '../../../hooks/useUserArea';
 import { useUserAuth } from '../../../hooks/useUserAuth';
 import { teamCounts } from '../../../utils/teamCounts';
-import { nextRegistration, onboardingSteps } from '../../../utils/userOverview';
+import { nextRegistration, onboardingSteps, openForMyTeams } from '../../../utils/userOverview';
 
 export default function Overview() {
   const { state: auth } = useUserAuth();
   const { teams, registrations } = useUserArea();
+  const upcoming = useTournaments();
 
   if (auth.status !== 'authenticated') return null;
   if (teams.state.status === 'loading') {
@@ -23,6 +26,7 @@ export default function Overview() {
   // a failed registrations request only hides the registration numbers
   const rows = registrations.status === 'ready' ? registrations.registrations : [];
   const counts = teamCounts(teams.state.teams);
+  const steps = onboardingSteps(teams.state.teams, rows);
   const captained = teams.state.teams.filter((team) => team.role === 'captain').length;
 
   return (
@@ -42,7 +46,17 @@ export default function Overview() {
         </p>
       )}
       <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-        <GettingStarted steps={onboardingSteps(teams.state.teams, rows)} />
+        {steps.every((step) => step.done) ? (
+          <OpenForYourTeams
+            items={
+              upcoming.status === 'ready'
+                ? openForMyTeams(upcoming.tournaments, teams.state.teams, rows)
+                : null
+            }
+          />
+        ) : (
+          <GettingStarted steps={steps} />
+        )}
         <div className="flex flex-col gap-6">
           <NextTournament next={nextRegistration(rows)} />
           <QuickActions />

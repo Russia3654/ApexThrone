@@ -5,7 +5,7 @@ type SectionTitleProps = {
   accent: string;
 };
 
-// Left aligned: "01 / Three steps" over the title.
+// Left aligned: a short label over the title.
 export default function SectionTitle({ id, eyebrow, title, accent }: SectionTitleProps) {
   return (
     <div className="space-y-2">

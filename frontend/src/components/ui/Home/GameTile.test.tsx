@@ -4,7 +4,7 @@ import GameTile from './GameTile';
 function show(name: string, teamSize: number) {
   render(
     <ul>
-      <GameTile name={name} teamSize={teamSize} number={1} />
+      <GameTile name={name} teamSize={teamSize} />
     </ul>,
   );
   return screen.getByRole('listitem');
@@ -20,7 +20,7 @@ test('shows the game name as a heading and its team size', () => {
 function bannerOf(name: string): string | null {
   const { unmount } = render(
     <ul>
-      <GameTile name={name} teamSize={5} number={1} />
+      <GameTile name={name} teamSize={5} />
     </ul>,
   );
   const src = screen.getAllByRole('presentation').slice(-1)[0].getAttribute('src');
@@ -37,8 +37,8 @@ test('shows the banner of the game, and a neutral one for an unknown game', () =
   expect(known).not.toBe(unknown);
 });
 
-test('shows the number with a leading zero', () => {
+test('shows no ranking number, because the games are not ranked', () => {
   show('Valorant', 5);
 
-  expect(screen.getByText('01')).toBeInTheDocument();
+  expect(screen.queryByText('01')).not.toBeInTheDocument();
 });
