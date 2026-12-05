@@ -12,7 +12,7 @@ export default function TournamentCard({ tournament }: { tournament: TournamentS
   });
 
   return (
-    <li className="cut-corners overflow-hidden border border-surface-2 bg-surface">
+    <li className="cut-corners lift overflow-hidden border-t-2 border-gold bg-surface">
       <img
         src={gameBanner(tournament.game_name)}
         alt=""
