@@ -37,8 +37,9 @@ final class PublicController
             Response::error('Page not found', 404);
             return;
         }
+        $parent = null;
         if ($page['parent_ID'] !== null) {
-            $query_search = $mysqli->prepare("SELECT ID FROM pages WHERE ID = ? AND visible = 1 AND status = 'published'");
+            $query_search = $mysqli->prepare("SELECT ID, menu_name, slug FROM pages WHERE ID = ? AND visible = 1 AND status = 'published'");
             $query_search->bind_param('i', $page['parent_ID']);
             $query_search->execute();
             $parent = $query_search->get_result()->fetch_assoc();
@@ -64,6 +65,7 @@ final class PublicController
             'slug' => $page['slug'],
             'subjects' => $subject,
             'subpages' => $subpages,
+            'parent' => $parent === null ? null : [ 'menu_name' => $parent['menu_name'], 'slug' => $parent['slug']]
         ]]);
     }
 
@@ -82,7 +84,7 @@ final class PublicController
     public function tournaments(): void
     {
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date >= CURDATE() ORDER BY t.start_date ASC");
+        $query_search = $mysqli->query("SELECT t.ID AS id, t.name, g.name AS game_name, t.start_date, t.max_teams, (SELECT COUNT(*) FROM tournament_registrations r JOIN teams tm ON tm.ID = r.team_ID WHERE r.tournament_ID = t.ID AND tm.status = 'approved') AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.status = 'published' AND t.start_date >= CURDATE() ORDER BY t.start_date ASC");
         $rows = $query_search->fetch_all(MYSQLI_ASSOC);
         foreach ($rows as $i => $value) {
             $rows[$i]['id'] = (int) $value['id'];
@@ -100,7 +102,7 @@ final class PublicController
         }
 
         $mysqli = (new Database($this->config))->connection();
-        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name, t.game_ID, t.description, t.start_date, t.max_teams, g.name AS game_name, (SELECT COUNT(*) FROM tournament_registrations r WHERE r.tournament_ID = t.ID) AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.ID = ? AND t.status = 'published'");
+        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name, t.game_ID, t.description, t.start_date, t.max_teams, g.name AS game_name, (SELECT COUNT(*) FROM tournament_registrations r JOIN teams tm ON tm.ID = r.team_ID WHERE r.tournament_ID = t.ID AND tm.status = 'approved') AS registered_count FROM tournaments t JOIN games g ON g.ID = t.game_ID WHERE t.ID = ? AND t.status = 'published'");
         $query_search->bind_param('i', $id);
         $query_search->execute();
         $tournament = $query_search->get_result()->fetch_assoc();
@@ -114,6 +116,15 @@ final class PublicController
         $tournament['max_teams'] = (int) $tournament['max_teams'];
         $tournament['registered_count'] = (int) $tournament['registered_count'];
 
+        $query_search = $mysqli->prepare("SELECT t.ID AS id, t.name FROM tournament_registrations r JOIN teams t ON t.ID = r.team_ID WHERE r.tournament_ID = ? AND t.status = 'approved' ORDER BY r.created_at, r.ID");
+        $query_search->bind_param('i', $tournament['id']);
+        $query_search->execute();
+        $teams = $query_search->get_result()->fetch_all(MYSQLI_ASSOC);
+        foreach ($teams as $i => $value) {
+            $teams[$i]['id'] = (int) $value['id'];
+        }
+
+        $tournament['teams'] = $teams;
 
         Response::json(['tournament' => $tournament]);
     }

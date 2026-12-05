@@ -69,6 +69,7 @@ $router->add('POST', '/user/teams', [$teams, 'create']);
 $router->add('GET', '/user/teams', [$teams, 'mine']);
 $router->add('GET', '/admin/teams', [$teams, 'adminList']);
 $router->add('POST', '/admin/team/status', [$teams, 'setStatus']);
+$router->add('GET', '/user/team', [$teams, 'members']);
 // Invitation API
 $router->add('GET', '/invitations', [$invitations, 'show']);
 $router->add('POST', '/user/invitations', [$invitations, 'create']);
