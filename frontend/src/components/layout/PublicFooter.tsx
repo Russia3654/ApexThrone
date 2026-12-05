@@ -54,7 +54,10 @@ export default function PublicFooter({ links }: PublicFooterProps) {
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-wrap justify-between gap-2 border-t border-white/10 pt-4 text-sm text-ink-muted">
         <span>&copy; 2026 ApexThrone. All rights reserved.</span>
-        <span>Photos: Unsplash</span>
+        <span className="max-w-md sm:text-right">
+          Photos: Unsplash. Game art &copy; Riot Games, Epic Games, Valve. Used for a non-commercial
+          university project.
+        </span>
       </div>
     </footer>
   );
