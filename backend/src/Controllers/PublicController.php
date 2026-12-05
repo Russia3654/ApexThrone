@@ -37,8 +37,9 @@ final class PublicController
             Response::error('Page not found', 404);
             return;
         }
+        $parent = null;
         if ($page['parent_ID'] !== null) {
-            $query_search = $mysqli->prepare("SELECT ID FROM pages WHERE ID = ? AND visible = 1 AND status = 'published'");
+            $query_search = $mysqli->prepare("SELECT ID, menu_name, slug FROM pages WHERE ID = ? AND visible = 1 AND status = 'published'");
             $query_search->bind_param('i', $page['parent_ID']);
             $query_search->execute();
             $parent = $query_search->get_result()->fetch_assoc();
@@ -64,6 +65,7 @@ final class PublicController
             'slug' => $page['slug'],
             'subjects' => $subject,
             'subpages' => $subpages,
+            'parent' => $parent === null ? null : [ 'menu_name' => $parent['menu_name'], 'slug' => $parent['slug']]
         ]]);
     }
 
