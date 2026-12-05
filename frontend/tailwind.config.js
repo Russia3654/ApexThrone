@@ -13,7 +13,7 @@ module.exports = {
       },
       fontFamily: {
         display: ['Rajdhani', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        body: ['"Ubuntu Sans"', 'sans-serif'],
       },
       keyframes: { ticker: { to: { transform: 'translateX(-50%)' } } },
       animation: { ticker: 'ticker 28s linear infinite' },
@@ -24,5 +24,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
-
+};

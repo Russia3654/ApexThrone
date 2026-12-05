@@ -32,7 +32,7 @@ export default function PageDelete() {
             <p>Core pages cannot be deleted.</p>
           ) : (
             <div className="space-y-4">
-              <h2 className="text-2xl font-bold">{`Delete "${state.page.menu_name}"?`}</h2>
+              <h2 className="text-xl font-bold">{`Delete "${state.page.menu_name}"?`}</h2>
               <p>
                 All of its subjects are deleted too. <strong>This cannot be undone.</strong>
               </p>

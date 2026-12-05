@@ -37,7 +37,7 @@ const AdminLayout = () => {
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink md:flex-row">
       <aside className="w-full shrink-0 border-b border-surface-2 bg-surface md:w-64 md:border-b-0 md:border-r">
-        <p className="flex items-center gap-3 px-6 py-5 font-display text-2xl font-bold uppercase tracking-widest text-gold">
+        <p className="flex items-center gap-3 px-6 py-5 font-display text-xl font-bold uppercase tracking-widest text-gold">
           <img src={logo} alt="" className="h-9" />
           ApexThrone
         </p>

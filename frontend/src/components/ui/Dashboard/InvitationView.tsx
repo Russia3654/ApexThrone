@@ -26,7 +26,7 @@ export default function InvitationView({
   if (state.status === 'error') {
     return (
       <div role="alert" className="cut-corners space-y-3 border-t-4 border-crimson bg-surface p-8">
-        <h2 className="text-2xl font-bold">Link no longer valid</h2>
+        <h2 className="text-xl font-bold">Link no longer valid</h2>
         <p className="text-ink-muted">{state.message}</p>
         <LinkButton to="/" variant="primaryOutline">
           Back to home
@@ -52,7 +52,7 @@ export default function InvitationView({
         <p className="font-display text-sm font-bold uppercase tracking-[0.3em] text-gold">
           You are invited
         </p>
-        <h2 className="font-display text-4xl font-bold normal-case">{invitation.team_name}</h2>
+        <h2 className="font-display text-3xl font-bold normal-case">{invitation.team_name}</h2>
         <p className="text-sm text-ink-muted">{`${invitation.game_name}, invitation for ${invitation.label}`}</p>
         {actionError && <ErrorBanner message={actionError} />}
         {signedIn && (

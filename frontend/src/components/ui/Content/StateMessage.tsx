@@ -26,7 +26,7 @@ export default function StateMessage(props: StateMessageProps) {
   if (props.kind === 'empty') {
     return (
       <div className={CARD}>
-        <p className="font-display text-2xl font-bold uppercase tracking-wider">{props.title}</p>
+        <p className="font-display text-xl font-bold uppercase tracking-wider">{props.title}</p>
         {props.text && <p className="text-ink-muted">{props.text}</p>}
         {props.action}
       </div>

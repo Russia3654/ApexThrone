@@ -54,7 +54,7 @@ function OpenSection({ items }: { items: ReturnType<typeof openForMyTeams> }) {
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="open-title" className="flex flex-col gap-4">
-      <h2 id="open-title" className="text-2xl font-bold">
+      <h2 id="open-title" className="text-xl font-bold">
         Open for <span className="text-gold">your teams</span>
       </h2>
       <OpenTournamentList items={items} />

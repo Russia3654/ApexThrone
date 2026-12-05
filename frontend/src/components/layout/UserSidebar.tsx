@@ -29,12 +29,12 @@ export default function UserSidebar({ username, teams }: UserSidebarProps) {
       <div className="flex items-center gap-3">
         <div
           aria-hidden="true"
-          className="grid h-12 w-12 place-items-center bg-gold font-display text-2xl font-bold uppercase text-bg"
+          className="grid h-12 w-12 place-items-center bg-gold font-display text-xl font-bold uppercase text-bg"
         >
           {username.charAt(0)}
         </div>
         <div>
-          <p className="font-display text-lg font-bold">{username}</p>
+          <p className="font-display text-xl font-bold">{username}</p>
           <p className="text-sm text-ink-muted">{role(teams)}</p>
         </div>
       </div>

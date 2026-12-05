@@ -32,7 +32,7 @@ const SubjectDelete = () => {
       {state.status === 'ready' && (
         <FormCard tone="danger">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold">{`Delete "${state.item.subject.menu_name}"?`}</h2>
+            <h2 className="text-xl font-bold">{`Delete "${state.item.subject.menu_name}"?`}</h2>
             <p>
               This subject will be removed from its page. <strong>This cannot be undone.</strong>
             </p>

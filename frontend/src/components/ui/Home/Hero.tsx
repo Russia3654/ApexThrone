@@ -29,13 +29,13 @@ export default function Hero() {
         <p className="flex items-center gap-4 font-display text-sm font-bold uppercase tracking-[0.4em] text-cyan before:h-px before:w-10 before:bg-cyan">
           University esports league
         </p>
-        <h1 className="text-6xl font-bold leading-[0.9] md:text-9xl">
+        <h1 className="text-5xl font-bold leading-[0.9] md:text-8xl">
           Claim the{' '}
           <span className="block bg-gradient-to-b from-gold-light via-gold to-gold/70 bg-clip-text text-transparent">
             Apex Throne
           </span>
         </h1>
-        <p className="max-w-xl text-lg text-ink-muted md:text-xl">
+        <p className="max-w-xl text-xl text-ink-muted md:text-xl">
           Build your team, enter tournaments and fight for the crown. Free for every student.
         </p>
         <div className="flex flex-wrap gap-4">
@@ -51,7 +51,7 @@ export default function Hero() {
             key={stat.label}
             className="px-6 py-4 md:border-r md:border-white/10 md:last:border-0"
           >
-            <dd className="font-display text-4xl font-bold leading-none text-gold">{stat.value}</dd>
+            <dd className="font-display text-3xl font-bold leading-none text-gold">{stat.value}</dd>
             <dt className="text-sm uppercase tracking-widest text-ink-muted">{stat.label}</dt>
           </div>
         ))}

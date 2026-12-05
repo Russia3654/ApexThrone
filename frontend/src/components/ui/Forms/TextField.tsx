@@ -29,7 +29,7 @@ const TextField = ({
       >
         {label}
         {disabled && (
-          <span className="bg-white/10 px-1.5 text-[10px] font-bold tracking-widest">Locked</span>
+          <span className="bg-white/10 px-1.5 text-xs font-bold tracking-widest">Locked</span>
         )}
       </label>
       <input

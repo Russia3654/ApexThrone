@@ -27,7 +27,7 @@ export default function FeaturedTournament({ tournament }: { tournament: Tournam
       </div>
       <div className="flex flex-col items-start gap-4 p-8">
         <SlotsChip registered={tournament.registered_count} max={tournament.max_teams} />
-        <h3 className="text-4xl font-bold leading-none">{tournament.name}</h3>
+        <h3 className="text-3xl font-bold leading-none">{tournament.name}</h3>
         <p className="text-ink-muted">{`${tournament.game_name} · ${formatDate(tournament.start_date)}`}</p>
         <dl className="flex gap-2">
           {UNITS.map((unit) => (
@@ -38,7 +38,7 @@ export default function FeaturedTournament({ tournament }: { tournament: Tournam
               <dd className="font-display text-3xl font-bold leading-none text-gold">
                 {String(left[unit]).padStart(2, '0')}
               </dd>
-              <dt className="text-[11px] uppercase tracking-widest text-ink-muted">{unit}</dt>
+              <dt className="text-xs uppercase tracking-widest text-ink-muted">{unit}</dt>
             </div>
           ))}
         </dl>

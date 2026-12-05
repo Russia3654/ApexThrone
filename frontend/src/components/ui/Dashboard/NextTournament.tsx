@@ -21,7 +21,7 @@ export default function NextTournament({ next }: { next: MyRegistration | null }
       </h2>
       {next ? (
         <>
-          <p className="font-display text-2xl font-bold normal-case">{next.tournament_name}</p>
+          <p className="font-display text-xl font-bold normal-case">{next.tournament_name}</p>
           <p className="text-sm text-ink-muted">{`${next.team_name} · ${formatDate(next.start_date)}`}</p>
           <Countdown startDate={next.start_date} />
           <LinkButton to={`/tournaments/${next.tournament_id}`} variant="primaryOutline">

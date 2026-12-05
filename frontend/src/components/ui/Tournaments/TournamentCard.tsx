@@ -22,7 +22,7 @@ export default function TournamentCard({ tournament }: { tournament: TournamentS
         <div className="flex items-center gap-4">
           <div
             aria-hidden="true"
-            className="min-w-[4rem] text-center font-display text-4xl font-bold leading-none text-gold"
+            className="min-w-[4rem] text-center font-display text-3xl font-bold leading-none text-gold"
           >
             {day}
             <span className="block text-sm uppercase tracking-widest text-ink">{shortMonth}</span>

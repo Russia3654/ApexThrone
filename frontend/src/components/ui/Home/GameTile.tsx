@@ -28,7 +28,7 @@ export default function GameTile({ name, teamSize, number }: GameTileProps) {
       >
         {String(number).padStart(2, '0')}
       </p>
-      <h3 className="relative font-display text-2xl font-bold leading-tight text-ink">{name}</h3>
+      <h3 className="relative font-display text-xl font-bold leading-tight text-ink">{name}</h3>
       <p className="relative text-sm text-ink-muted">{`${teamSize} players per team`}</p>
     </li>
   );

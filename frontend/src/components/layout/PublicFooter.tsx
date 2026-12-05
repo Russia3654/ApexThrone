@@ -16,7 +16,7 @@ export default function PublicFooter({ links }: PublicFooterProps) {
         <div>
           <div className="flex items-center gap-3">
             <img src={logo} alt="" className="h-12 w-auto" />
-            <span className="font-display text-2xl font-bold uppercase tracking-widest text-gold">
+            <span className="font-display text-xl font-bold uppercase tracking-widest text-gold">
               ApexThrone
             </span>
           </div>

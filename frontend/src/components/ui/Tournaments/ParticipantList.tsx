@@ -10,7 +10,7 @@ export default function ParticipantList({ teams, max }: ParticipantListProps) {
   return (
     <section aria-labelledby="participants-title" className="flex flex-col gap-3">
       <div className="flex items-baseline gap-3">
-        <h2 id="participants-title" className="font-display text-2xl font-bold uppercase">
+        <h2 id="participants-title" className="font-display text-xl font-bold uppercase">
           <span className="text-gold">Participants</span>
         </h2>
         <span className="text-ink-muted">{`${teams.length} / ${max}`}</span>
@@ -21,10 +21,10 @@ export default function ParticipantList({ teams, max }: ParticipantListProps) {
         <ul className="grid gap-3 sm:grid-cols-2">
           {teams.map((team, index) => (
             <li key={team.id} className="cut-corners flex items-center gap-4 bg-surface p-4">
-              <span aria-hidden="true" className="font-display text-2xl font-bold text-gold">
+              <span aria-hidden="true" className="font-display text-xl font-bold text-gold">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="font-display text-lg font-bold">{team.name}</span>
+              <span className="font-display text-xl font-bold">{team.name}</span>
             </li>
           ))}
           {Array.from({ length: openSlots }, (_, index) => (
@@ -33,8 +33,8 @@ export default function ParticipantList({ teams, max }: ParticipantListProps) {
               aria-hidden="true"
               className="cut-corners flex items-center gap-4 p-4 text-ink-muted opacity-70 ring-1 ring-white/10"
             >
-              <span className="font-display text-2xl font-bold">+</span>
-              <span className="font-display text-lg">Open slot</span>
+              <span className="font-display text-xl font-bold">+</span>
+              <span className="font-display text-xl">Open slot</span>
             </li>
           ))}
         </ul>

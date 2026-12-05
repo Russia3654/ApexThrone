@@ -33,7 +33,7 @@ export default function TournamentDelete() {
       {state.status === 'ready' && (
         <FormCard tone="danger">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold">{`Delete "${state.tournament.name}"?`}</h2>
+            <h2 className="text-xl font-bold">{`Delete "${state.tournament.name}"?`}</h2>
             <p>
               Its team registrations are removed too. <strong>This cannot be undone.</strong>
             </p>

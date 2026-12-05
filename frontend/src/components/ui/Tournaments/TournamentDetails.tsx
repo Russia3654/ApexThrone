@@ -10,7 +10,7 @@ import SlotsChip from './SlotsChip';
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="cut-corners bg-surface p-4">
-      <p className="font-display text-2xl font-bold text-gold">{value}</p>
+      <p className="font-display text-xl font-bold text-gold">{value}</p>
       <p className="text-xs uppercase tracking-widest text-ink-muted">{label}</p>
     </div>
   );
@@ -41,7 +41,7 @@ export default function TournamentDetails({ state }: { state: TournamentState })
         <div className="relative">
           <SlotsChip registered={tournament.registered_count} max={tournament.max_teams} />
         </div>
-        <h1 className="relative font-display text-4xl font-bold uppercase tracking-wider">
+        <h1 className="relative font-display text-3xl font-bold uppercase tracking-wider">
           {start && `${start} `}
           <span className="text-gold">{accent}</span>
         </h1>

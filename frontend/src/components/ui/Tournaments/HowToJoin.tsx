@@ -7,7 +7,7 @@ const STEPS = [
 export default function HowToJoin() {
   return (
     <section aria-labelledby="join-title" className="space-y-4">
-      <h2 id="join-title" className="text-2xl font-bold">
+      <h2 id="join-title" className="text-xl font-bold">
         How to <span className="text-gold">join</span>
       </h2>
       <ol className="grid gap-4 md:grid-cols-3">

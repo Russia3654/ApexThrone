@@ -13,7 +13,7 @@ export default function TournamentStatsStrip({ stats }: { stats: TournamentStats
     <dl className="cut-corners grid grid-cols-2 border border-white/10 bg-surface/70 md:grid-cols-4">
       {items.map((item) => (
         <div key={item.label} className="px-6 py-4 md:border-r md:border-white/10 md:last:border-0">
-          <dd className="font-display text-2xl font-bold leading-none text-gold md:text-3xl">
+          <dd className="font-display text-xl font-bold leading-none text-gold md:text-3xl">
             {item.value}
           </dd>
           <dt className="mt-1 text-sm uppercase tracking-widest text-ink-muted">{item.label}</dt>
