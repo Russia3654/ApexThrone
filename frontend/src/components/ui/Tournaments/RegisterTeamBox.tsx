@@ -76,7 +76,7 @@ export default function RegisterTeamBox({
   return (
     <section
       aria-labelledby="register-title"
-      className="cut-corners flex flex-col gap-4 border border-surface-2 bg-surface p-6"
+      className="cut-corners flex flex-col gap-4 bg-surface p-6 ring-1 ring-gold/30"
     >
       <h2 id="register-title" className="font-display text-xl font-bold text-gold">
         Register a team

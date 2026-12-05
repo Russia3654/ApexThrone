@@ -1,6 +1,5 @@
 import LinkButton from '../Links/LinkButton';
 import stage from '../../../assets/art/photo-stage.jpg';
-import logo from '../../../assets/art/logo-192.png';
 
 export default function Hero() {
   return (
@@ -32,11 +31,6 @@ export default function Hero() {
           </LinkButton>
         </div>
       </div>
-      <img
-        src={logo}
-        alt=""
-        className="absolute right-[7vw] top-1/2 hidden w-[min(30vw,320px)] -translate-y-1/2 drop-shadow-[0_0_40px_rgba(232,184,74,0.35)] md:block"
-      />
     </section>
   );
 }
