@@ -1,15 +1,17 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import CredentialsForm from '../../components/ui/Forms/CredentialsForm';
 import BackLink from '../../components/ui/Links/BackLink';
 import { useUserAuth } from '../../hooks/useUserAuth';
 import { useUserForm } from '../../hooks/useUserForm';
+import { nextQuery, safeNext } from '../../utils/nextPath';
 
 export default function Register() {
   const { state } = useUserAuth();
   const form = useUserForm('register');
+  const next = safeNext(useSearchParams()[0].get('next'));
 
   if (state.status === 'authenticated') {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={next} replace />;
   }
 
   return (
@@ -28,7 +30,7 @@ export default function Register() {
       <p className="text-sm text-ink-muted">
         Username: 3 to 30 letters, numbers or underscores. Password: at least 8 characters.
       </p>
-      <BackLink to="/login">Already registered? Sign in</BackLink>
+      <BackLink to={`/login${nextQuery(next)}`}>Already registered? Sign in</BackLink>
     </CredentialsForm>
   );
 }
