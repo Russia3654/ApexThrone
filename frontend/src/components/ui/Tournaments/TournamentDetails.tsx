@@ -2,6 +2,7 @@ import { TournamentState } from '../../../hooks/useTournament';
 import { formatDate } from '../../../utils/formatDate';
 import { gameBanner } from '../../../utils/gameBanner';
 import { splitAccent } from '../../../utils/splitAccent';
+import StateMessage from '../Content/StateMessage';
 import ParticipantList from './ParticipantList';
 import SlotsBar from './SlotsBar';
 import SlotsChip from './SlotsChip';
@@ -17,18 +18,10 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 export default function TournamentDetails({ state }: { state: TournamentState }) {
   if (state.status === 'loading') {
-    return (
-      <p role="status" className="text-ink-muted">
-        Loading tournament...
-      </p>
-    );
+    return <StateMessage kind="loading" label="Loading tournament..." cards={1} />;
   }
   if (state.status === 'error') {
-    return (
-      <p role="alert" className="text-crimson">
-        {state.message}
-      </p>
-    );
+    return <StateMessage kind="error" message={state.message} />;
   }
 
   const { tournament } = state;
