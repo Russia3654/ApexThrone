@@ -10,7 +10,7 @@ const STATS = [
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[92vh] flex-col justify-center overflow-hidden bg-surface px-6 pb-44 pt-20 md:px-[6vw]">
+    <section className="relative flex min-h-[92vh] flex-col justify-center overflow-hidden bg-surface px-6 pb-12 pt-20 md:px-[6vw] md:pb-44">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center"
@@ -45,7 +45,7 @@ export default function Hero() {
           </LinkButton>
         </div>
       </div>
-      <dl className="cut-corners absolute inset-x-6 bottom-12 mx-auto grid max-w-6xl grid-cols-2 border border-white/10 bg-surface/70 backdrop-blur md:grid-cols-4">
+      <dl className="cut-corners relative mx-auto mt-10 grid w-full max-w-6xl grid-cols-2 border border-white/10 bg-surface/70 backdrop-blur md:absolute md:inset-x-6 md:bottom-12 md:mt-0 md:grid-cols-4">
         {STATS.map((stat) => (
           <div
             key={stat.label}

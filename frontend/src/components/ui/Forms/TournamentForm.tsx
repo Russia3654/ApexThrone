@@ -8,6 +8,7 @@ import TextAreaField from './TextAreaField';
 import TextField from './TextField';
 
 type TournamentFormProps = {
+  onCancel: () => void;
   values: TournamentFormValues;
   gameOptions: { value: string; label: string }[];
   error: string | null;
@@ -19,7 +20,7 @@ type TournamentFormProps = {
 };
 
 export default function TournamentForm(props: TournamentFormProps) {
-  const { values, gameOptions, error, saving, onChange, onSubmit } = props;
+  const { values, gameOptions, error, saving, onChange, onSubmit, onCancel } = props;
 
   return (
     <FormCard>
@@ -75,9 +76,14 @@ export default function TournamentForm(props: TournamentFormProps) {
         />
 
         <div className="sm:col-span-2">
-          <Button type="submit" disabled={saving}>
-            {saving ? 'Saving...' : 'Save'}
-          </Button>
+          <div className="flex gap-3">
+            <Button type="submit" disabled={saving}>
+              {saving ? 'Saving...' : 'Save'}
+            </Button>
+            <Button variant="primaryOutline" onClick={onCancel}>
+              Cancel
+            </Button>
+          </div>
         </div>
       </form>
     </FormCard>

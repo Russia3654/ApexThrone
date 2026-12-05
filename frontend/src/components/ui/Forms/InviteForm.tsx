@@ -9,7 +9,7 @@ export default function InviteForm({ teamID }: { teamID: number }) {
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-3 flex flex-col gap-3">
       <TextField
-        label="Invite someone (a name for them)"
+        label="Name of the player you invite"
         name={fieldName}
         maxLength={100}
         value={label}
@@ -20,7 +20,7 @@ export default function InviteForm({ teamID }: { teamID: number }) {
           {error}
         </p>
       )}
-      <Button type="submit" disabled={saving}>
+      <Button type="submit" variant="primaryOutline" small disabled={saving}>
         {saving ? 'Creating...' : 'Create invite link'}
       </Button>
       {link && (

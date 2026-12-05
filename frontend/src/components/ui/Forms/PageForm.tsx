@@ -9,6 +9,7 @@ import SelectField from './SelectField';
 import TextField from './TextField';
 
 type PageFormProps = {
+  onCancel: () => void;
   values: PageFormValues;
   corePages: AdminPage[];
   isCore: boolean;
@@ -19,7 +20,7 @@ type PageFormProps = {
 };
 
 export default function PageForm(props: PageFormProps) {
-  const { values, corePages, isCore, error, saving, onChange, onSubmit } = props;
+  const { values, corePages, isCore, error, saving, onChange, onSubmit, onCancel } = props;
   const parents = corePages.map((page) => ({ value: String(page.id), label: page.menu_name }));
 
   return (
@@ -85,9 +86,14 @@ export default function PageForm(props: PageFormProps) {
         </div>
 
         <div className="sm:col-span-2">
-          <Button type="submit" disabled={saving}>
-            {saving ? 'Saving...' : 'Save'}
-          </Button>
+          <div className="flex gap-3">
+            <Button type="submit" disabled={saving}>
+              {saving ? 'Saving...' : 'Save'}
+            </Button>
+            <Button variant="primaryOutline" onClick={onCancel}>
+              Cancel
+            </Button>
+          </div>
         </div>
       </form>
     </FormCard>

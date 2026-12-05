@@ -49,11 +49,6 @@ export default function PublicFooter({ links }: PublicFooterProps) {
                 Create an account
               </Link>
             </li>
-            <li>
-              <Link className={LINK} to="/admin/login">
-                Admin
-              </Link>
-            </li>
           </ul>
         </nav>
       </div>

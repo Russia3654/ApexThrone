@@ -90,7 +90,7 @@ test('approving while a rejection waits for confirmation cancels it', () => {
 test('an approved team can only be rejected', () => {
   renderRow('approved');
 
-  expect(approve()).toBeDisabled();
+  expect(screen.queryByRole('button', { name: 'Approve Wolves' })).not.toBeInTheDocument();
   expect(reject()).toBeEnabled();
 });
 
@@ -98,7 +98,7 @@ test('a rejected team can only be approved', () => {
   renderRow('rejected');
 
   expect(approve()).toBeEnabled();
-  expect(reject()).toBeDisabled();
+  expect(screen.queryByRole('button', { name: 'Reject Wolves' })).not.toBeInTheDocument();
 });
 
 test('nothing can be clicked while a decision is being sent', () => {

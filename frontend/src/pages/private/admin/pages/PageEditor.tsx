@@ -32,6 +32,7 @@ export default function PageEditor() {
           saving={saving}
           onChange={handleChange}
           onSubmit={handleSubmit}
+          onCancel={() => navigate('/admin/pages')}
         />
       )}
     </div>
