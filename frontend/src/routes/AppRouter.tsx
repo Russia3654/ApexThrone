@@ -27,6 +27,8 @@ import RequireUser from './RequireUser';
 import AdminTeams from '../pages/private/admin/teams/AdminTeams';
 import TournamentPage from '../pages/public/TournamentPage';
 import AdminTournaments from '../pages/private/admin/tournaments/AdminTournaments';
+import TournamentEditor from '../pages/private/admin/tournaments/TournamentEditor';
+import TournamentDelete from '../pages/private/admin/tournaments/TournamentDelete';
 
 const router = createBrowserRouter([
   {
@@ -79,6 +81,9 @@ const router = createBrowserRouter([
               { path: 'teams', element: <AdminTeams /> },
               // tournaments route
               { path: 'tournaments', element: <AdminTournaments /> },
+              { path: 'tournaments/new', element: <TournamentEditor /> },
+              { path: 'tournaments/:id/edit', element: <TournamentEditor /> },
+              { path: 'tournaments/:id/delete', element: <TournamentDelete /> },
             ],
           },
         ],

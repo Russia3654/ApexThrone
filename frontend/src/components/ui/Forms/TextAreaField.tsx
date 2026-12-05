@@ -4,10 +4,17 @@ type TextAreaFieldProps = {
   label: string;
   name: string;
   value: string;
+  maxLength?: number;
   onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
 };
 
-export default function TextAreaField({ label, name, value, onChange }: TextAreaFieldProps) {
+export default function TextAreaField({
+  label,
+  name,
+  value,
+  maxLength = 20000,
+  onChange,
+}: TextAreaFieldProps) {
   return (
     <div className="flex flex-col gap-1">
       <label
@@ -23,7 +30,7 @@ export default function TextAreaField({ label, name, value, onChange }: TextArea
         value={value}
         onChange={onChange}
         rows={8}
-        maxLength={20000}
+        maxLength={maxLength}
       />
     </div>
   );
