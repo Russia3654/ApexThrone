@@ -7,6 +7,7 @@ import PageHero from '../../components/ui/Content/PageHero';
 import SubjectIcon from '../../components/ui/Content/SubjectIcon';
 import SubjectSection from '../../components/ui/Content/SubjectSection';
 import SubpageList from '../../components/ui/Content/SubpageList';
+import BackLink from '../../components/ui/Links/BackLink';
 import { usePage } from '../../hooks/usePage';
 import { useUserAuth } from '../../hooks/useUserAuth';
 import NotFound from './NotFound';
@@ -45,6 +46,9 @@ export default function ContentPage() {
 
   return (
     <article className="space-y-8">
+      {page.parent && (
+        <BackLink to={`/${page.parent.slug}`}>{`Back to ${page.parent.menu_name}`}</BackLink>
+      )}
       <PageHero title={page.menu_name} image={HERO_IMAGES[slug] ?? dimRoom} />
       {page.subpages.length > 0 && <SubpageList subpages={page.subpages} />}
       <div className={slug === 'contact' ? 'grid gap-4 sm:grid-cols-2' : 'space-y-4'}>

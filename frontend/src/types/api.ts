@@ -14,6 +14,7 @@ export type PublicPage = {
   slug: string;
   subjects: PublicSubject[];
   subpages: MenuItem[];
+  parent: MenuItem | null;
 };
 
 export type MenuResponse = { menu: MenuItem[] };
