@@ -1,4 +1,4 @@
--- Checks for 004_teams.sql and the games in seed.sql.
+-- Checks for 004_teams.sql and the games in the seed files.
 -- Run from the project root: mysql -u root -p --table apexthrone < backend/tests/sql/004_teams_check.sql
 -- Test rows are rolled back at the end. Every row of the final table must say PASS (15 rows).
 -- The IGNORE statements are meant to be refused by the database: warnings are expected.
@@ -137,7 +137,7 @@ WHERE TABLE_SCHEMA = DATABASE()
   AND TABLE_NAME IN ('users', 'games', 'teams', 'team_members', 'invitations')
   AND IS_NULLABLE = 'YES';
 
--- 15. the games from seed.sql
+-- 15. the games from the seed files
 INSERT INTO check_results
 SELECT 'at least 5 games, each with a team size of 1 or more',
        IF(COUNT(*) >= 5 AND MIN(team_size) >= 1, 'PASS', 'FAIL')
