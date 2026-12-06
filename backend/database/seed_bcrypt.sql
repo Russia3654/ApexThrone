@@ -60,7 +60,7 @@ VALUES
      '- Give every student a place to compete.\n- Keep tournaments fair, simple and free to enter.\n- Build a community around games, on and off the screen.',
      'published'),
     ((SELECT ID FROM pages WHERE slug = 'contact'), 'Email', 1, 1,
-     'Write to esports@university.example. We answer within two working days.',
+     'Write to esports@lcu.edu.lb. We answer within two working days.',
      'published'),
     ((SELECT ID FROM pages WHERE slug = 'contact'), 'Where to find us', 2, 1,
      'Lebanese Canadian University (LCU), Antoura, Lebanon.',
