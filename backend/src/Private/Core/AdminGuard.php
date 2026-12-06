@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Core;
+namespace App\Private\Core;
+
+use App\Public\Core\Config;
+use App\Public\Core\Session;
+use App\Public\Core\Response;
 
 final class AdminGuard {
     public function require(Config $config): ?int 

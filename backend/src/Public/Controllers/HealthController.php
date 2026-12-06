@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Public\Controllers;
 
-use App\Core\Config;
-use App\Core\Database;
-use App\Core\Response;
+use App\Public\Core\Config;
+use App\Public\Core\Database;
+use App\Public\Core\Response;
 
 final class HealthController
 {

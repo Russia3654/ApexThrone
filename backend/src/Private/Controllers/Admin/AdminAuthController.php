@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Private\Controllers\Admin;
 
-use App\Core\AdminGuard;
-use App\Core\Config;
-use App\Core\Database;
-use App\Core\Password;
-use App\Core\Response;
-use App\Core\Session;
+use App\Private\Core\AdminGuard;
+use App\Public\Core\Config;
+use App\Public\Core\Database;
+use App\Public\Core\Password;
+use App\Public\Core\Response;
+use App\Public\Core\Session;
 
 final class AdminAuthController
 {

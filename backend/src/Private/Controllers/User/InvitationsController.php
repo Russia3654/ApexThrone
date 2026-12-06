@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Controllers;
+namespace App\Private\Controllers\User;
 
-use App\Core\Config;
-use App\Core\Database;
-use App\Core\Response;
-use App\Core\TeamMembers;
-use App\Core\UserGuard;
+use App\Public\Core\Config;
+use App\Public\Core\Database;
+use App\Public\Core\Response;
+use App\Private\Core\TeamMembers;
+use App\Private\Core\UserGuard;
 
 final class InvitationsController
 {

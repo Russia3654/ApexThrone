@@ -2,21 +2,22 @@
 
 declare(strict_types=1);
 
-use App\Core\Router;
-use App\Core\Config;
-use App\Core\ErrorHandler;
-use App\Controllers\HealthController;
-use App\Controllers\AdminAuthController;
-use App\Controllers\PagesController;
-use App\Controllers\SubjectsController;
-use App\Controllers\PublicController;
-use App\Controllers\UserAuthController;
-use App\Controllers\TeamsController;
-use App\Controllers\InvitationsController;
-use App\Controllers\TournamentsController;
-use App\Controllers\TournamentRegistrationsController;
-use App\Core\OriginCheck;
-use App\Core\Response;
+use App\Public\Core\Router;
+use App\Public\Core\Config;
+use App\Public\Core\Response;
+use App\Public\Core\ErrorHandler;
+use App\Public\Core\OriginCheck;
+use App\Public\Controllers\HealthController;
+use App\Public\Controllers\PublicController;
+use App\Private\Controllers\Admin\AdminAuthController;
+use App\Private\Controllers\Admin\PagesController;
+use App\Private\Controllers\Admin\SubjectsController;
+use App\Private\Controllers\Admin\TournamentsController;
+use App\Private\Controllers\Admin\AdminTeamsController;
+use App\Private\Controllers\User\UserAuthController;
+use App\Private\Controllers\User\TeamsController;
+use App\Private\Controllers\User\InvitationsController;
+use App\Private\Controllers\User\TournamentRegistrationsController;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -30,6 +31,7 @@ $subjects = new SubjectsController($config);
 $public = new PublicController($config);
 $user_auth = new UserAuthController($config);
 $teams = new TeamsController($config);
+$admin_teams = new AdminTeamsController($config);
 $invitations = new InvitationsController($config);
 $tournaments = new TournamentsController($config);
 $registrations = new TournamentRegistrationsController($config);
@@ -55,7 +57,7 @@ $router->add('POST', '/admin/subject/update', [$subjects, 'update']);
 $router->add('POST', '/admin/subject/delete', [$subjects, 'delete']);
 // Public API
 $router->add('GET', '/menu', [$public, 'menu']);
-$router->add('GET', '/page', [$public,'page']);
+$router->add('GET', '/page', [$public, 'page']);
 $router->add('GET', '/games', [$public, 'games']);
 $router->add('GET', '/tournaments', [$public, 'tournaments']);
 $router->add('GET', '/tournament', [$public, 'tournament']);
@@ -67,9 +69,10 @@ $router->add('POST', '/user/logout', [$user_auth, 'logout']);
 // Team API
 $router->add('POST', '/user/teams', [$teams, 'create']);
 $router->add('GET', '/user/teams', [$teams, 'mine']);
-$router->add('GET', '/admin/teams', [$teams, 'adminList']);
-$router->add('POST', '/admin/team/status', [$teams, 'setStatus']);
 $router->add('GET', '/user/team', [$teams, 'members']);
+// Admin Team API
+$router->add('POST', '/admin/team/status', [$admin_teams, 'setStatus']);
+$router->add('GET', '/admin/teams', [$admin_teams, 'adminList']);
 // Invitation API
 $router->add('GET', '/invitations', [$invitations, 'show']);
 $router->add('POST', '/user/invitations', [$invitations, 'create']);

@@ -8,8 +8,8 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use App\Core\Config;
-use App\Core\Password;
+use App\Public\Core\Config;
+use App\Public\Core\Password;
 
 $failures = 0;
 $tempFiles = [];

@@ -11,8 +11,8 @@ ob_start();
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use App\Core\Config;
-use App\Core\Session;
+use App\Public\Core\Config;
+use App\Public\Core\Session;
 
 $failures = 0;
 $tempFiles = [];
