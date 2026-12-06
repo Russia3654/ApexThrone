@@ -34,7 +34,8 @@ export default function ContentPage() {
 
   const { page } = result;
   const isEmpty = page.subjects.length === 0 && page.subpages.length === 0;
-  const isFaq = slug === 'faq';
+  // the questions of the seed sit on the core page "rules"; a subpage "faq" works too
+  const isFaq = slug === 'faq' || slug === 'rules';
   const ctaTarget = user.status === 'authenticated' ? '/dashboard' : '/register';
 
   return (
