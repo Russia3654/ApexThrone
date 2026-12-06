@@ -1,6 +1,6 @@
 -- Admin record
 INSERT INTO admins (first_name, last_name, email, username, password)
-VALUES ('russia', '3654', 'Russia@example.test', 'admin', '$2y$10$qwPov1..X.folnSWjJy4ReRWsDEfmgNqe.QD64UwpwtIIVJprhq3O');
+VALUES ('russia', '3654', 'Russia@example.test', 'admin', '$2y$10$EAbaKsfuIrHPi6LQRO8Wr.n907G00/FZLcZHUtkshrMny0q1fY1qy');
 
 -- Core pages record
 INSERT INTO pages (menu_name, slug, `position`, visible, status)
