@@ -4,7 +4,7 @@
 #   ADMIN_PASSWORD='your-dev-password' bash backend/tests/subjects.sh [base-url]
 # Against srv01 add CALL_DELAY=0.3 (about 100 requests, and nginx there answers 429 above ~5 requests per second):
 #   CALL_DELAY=0.3 ADMIN_PASSWORD='...' bash backend/tests/subjects.sh http://apexthrone.test
-# Needs the PHP dev server running, the seed admin, migrations 001 and 003, and the core pages from seed.sql.
+# Needs the PHP dev server running, the seed admin, migrations 001 and 003, and the core pages from the seed (seed_md5.sql or seed_bcrypt.sql).
 # It creates its own test page (slug starting with "test-subj-") and deletes it at the end.
 # Deleting the page also deletes its subjects (ON DELETE CASCADE). If the script stops early, remove leftovers with:
 #   DELETE FROM pages WHERE slug LIKE 'test-subj-%';

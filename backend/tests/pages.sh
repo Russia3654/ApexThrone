@@ -2,7 +2,7 @@
 # Checks for GET /api/admin/pages and POST /api/admin/pages (slice 1 of the pages API).
 # Run from the project root:
 #   ADMIN_PASSWORD='your-dev-password' bash backend/tests/pages.sh [base-url]
-# Needs the PHP dev server running, the seed admin, migrations 001 and 003, and the core pages from seed.sql.
+# Needs the PHP dev server running, the seed admin, migrations 001 and 003, and the core pages from the seed (seed_md5.sql or seed_bcrypt.sql).
 # It leaves test rows behind (slugs starting with "test-"). Remove them with:
 #   DELETE FROM pages WHERE slug LIKE 'test-%';
 

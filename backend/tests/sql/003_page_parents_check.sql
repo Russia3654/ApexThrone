@@ -1,4 +1,4 @@
--- Checks for 003_page_parents.sql and the core pages in seed.sql.
+-- Checks for 003_page_parents.sql and the core pages in the seed files.
 -- Run in phpMyAdmin: select the database "apexthrone", open the SQL tab, paste, Go.
 -- Test rows are rolled back at the end. Every row of the final table must say PASS.
 -- The two IGNORE statements are meant to be refused by the database: warnings are expected.
@@ -66,7 +66,7 @@ WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'pages'
   AND CONSTRAINT_NAME = 'fk_pages_parent' AND COLUMN_NAME = 'parent_ID'
   AND REFERENCED_TABLE_NAME = 'pages' AND REFERENCED_COLUMN_NAME = 'ID';
 
--- 7. The core pages from seed.sql.
+-- 7. The core pages from the seed (seed_md5.sql or seed_bcrypt.sql).
 INSERT INTO check_results
 SELECT 'core pages rules, about, contact: no parent, visible, published',
        IF(COUNT(*) = 3, 'PASS', 'FAIL')

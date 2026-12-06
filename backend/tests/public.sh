@@ -3,7 +3,7 @@
 # Run from the project root:
 #   ADMIN_PASSWORD='your-dev-password' bash backend/tests/public.sh [base-url]
 # Against srv01 add CALL_DELAY=0.3 (nginx there limits the request rate).
-# Needs migrations 001 and 003 and the core pages from seed.sql ("about" visible and published).
+# Needs migrations 001 and 003 and the core pages from the seed (seed_md5.sql or seed_bcrypt.sql) ("about" visible and published).
 # The admin password is only used to prepare data: every public request is sent without a cookie.
 # It creates test subpages (slugs starting with "test-pub-") under "about" and deletes them at the end.
 # It also hides and moves "about" for a moment; it is restored even if the script stops early.
