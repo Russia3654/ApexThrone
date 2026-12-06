@@ -19,7 +19,6 @@ use App\Private\Controllers\User\TeamsController;
 use App\Private\Controllers\User\InvitationsController;
 use App\Private\Controllers\User\TournamentRegistrationsController;
 
-// require dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/src/Public/Core/Config.php';
 require_once dirname(__DIR__) . '/src/Public/Core/Database.php';
 require_once dirname(__DIR__) . '/src/Public/Core/ErrorHandler.php';
