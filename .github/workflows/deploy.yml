@@ -109,7 +109,7 @@ jobs:
                 ( export_env "$c"; cd "$p"; if [ -n "$build" ]; then bash -c "$build"; fi; test -f public/index.php )
                 mkdir -p "$stage/php"
                 # only these folders go up; config/ never does (the server provides config.php)
-                for d in public private src vendor; do
+                for d in public src vendor; do
                   if [ -d "$p/$d" ]; then cp -a "$p/$d" "$stage/php/$d"; fi
                 done
               fi
