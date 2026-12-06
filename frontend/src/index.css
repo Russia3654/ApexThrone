@@ -5,17 +5,11 @@
 @layer base {
   body {
     @apply bg-bg font-body text-ink antialiased;
-    /* flat background after the hero: two faint colour glows and a grid */
-    background-image:
-      radial-gradient(900px 600px at 100% 25%, rgba(230, 57, 70, 0.1), transparent 70%),
-      radial-gradient(900px 600px at 0% 65%, rgba(232, 184, 74, 0.1), transparent 70%),
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size:
-      auto,
-      auto,
-      80px 80px,
-      80px 80px;
+    /* one artwork behind every page; it stays put while the page scrolls */
+    background-image: url('./assets/art/hero-bg-v2.svg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
   /* faint film grain over the whole page; it never catches clicks */
   body::after {
