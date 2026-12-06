@@ -63,7 +63,7 @@ VALUES
      'Write to esports@university.example. We answer within two working days.',
      'published'),
     ((SELECT ID FROM pages WHERE slug = 'contact'), 'Where to find us', 2, 1,
-     'Student center, room 214. Open on weekdays from 12:00 to 14:00.',
+     'Lebanese Canadian University (LCU), Antoura, Lebanon.',
      'published'),
     ((SELECT ID FROM pages WHERE slug = 'code-of-conduct'), 'Respect and fair play', 1, 1,
      '- Treat every player, captain and organizer with respect.\n- No cheating, no exploits, no impersonation.\n- Insults and harassment end in a ban from the league.\n- The organizers decide in case of a dispute.',
