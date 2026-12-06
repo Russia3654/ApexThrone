@@ -10,7 +10,17 @@ and the tournaments.
 
 Frontend: React + TypeScript + Tailwind. Backend: a PHP 8.3 JSON API on MySQL 8. No framework.
 
-<!-- screenshots: Home, a tournament page, the user dashboard, the admin teams page -->
+## Screenshots
+
+| Home                                     | Tournaments                                                |
+| ---------------------------------------- | ---------------------------------------------------------- |
+| ![Home page](docs/screenshots/home.webp) | ![Upcoming tournaments](docs/screenshots/tournaments.webp) |
+
+| A tournament page                                                   | User dashboard                                     |
+| ------------------------------------------------------------------- | -------------------------------------------------- |
+| ![Tournament page with countdown](docs/screenshots/tournament.webp) | ![User dashboard](docs/screenshots/dashboard.webp) |
+
+![Admin dashboard with pending teams](docs/screenshots/admin-dashboard.png)
 
 ## Tech stack
 
