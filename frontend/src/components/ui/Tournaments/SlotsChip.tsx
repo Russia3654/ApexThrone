@@ -7,14 +7,19 @@ const COLORS = {
   full: 'bg-crimson/20 text-crimson',
 };
 
-export default function SlotsChip({ registered, max }: { registered: number; max: number }) {
+type SlotsChipProps = { registered: number; max: number; finished?: boolean };
+
+export default function SlotsChip({ registered, max, finished = false }: SlotsChipProps) {
   const level = slotsLevel(registered, max);
+  // a tournament that is over is no longer "open": it shows a neutral "Finished"
+  const label = finished ? 'Finished' : LABELS[level];
+  const color = finished ? 'bg-surface-2 text-ink-muted' : COLORS[level];
 
   return (
     <span
-      className={`inline-block px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-widest ${COLORS[level]}`}
+      className={`inline-block px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-widest ${color}`}
     >
-      {LABELS[level]}
+      {label}
     </span>
   );
 }

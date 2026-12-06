@@ -2,11 +2,12 @@ import { Participant } from '../../../types/tournaments';
 
 const MAX_OPEN_SLOTS = 1;
 
-type ParticipantListProps = { teams: Participant[]; max: number };
+type ParticipantListProps = { teams: Participant[]; max: number; finished?: boolean };
 
-export default function ParticipantList({ teams, max }: ParticipantListProps) {
-  // Empty placeholders show what is still free; just one, gone when the tournament is full.
-  const openSlots = Math.min(MAX_OPEN_SLOTS, Math.max(0, max - teams.length));
+export default function ParticipantList({ teams, max, finished = false }: ParticipantListProps) {
+  // Empty placeholders show what is still free; just one, gone when the tournament is full
+  // or over.
+  const openSlots = finished ? 0 : Math.min(MAX_OPEN_SLOTS, Math.max(0, max - teams.length));
   return (
     <section aria-labelledby="participants-title" className="flex flex-col gap-3">
       <div className="flex items-baseline gap-3">
@@ -16,7 +17,9 @@ export default function ParticipantList({ teams, max }: ParticipantListProps) {
         <span className="text-ink-muted">{`${teams.length} / ${max}`}</span>
       </div>
       {teams.length === 0 ? (
-        <p className="cut-corners bg-surface p-4 text-ink-muted">Be the first team to register.</p>
+        <p className="cut-corners bg-surface p-4 text-ink-muted">
+          {finished ? 'No team took part.' : 'Be the first team to register.'}
+        </p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {teams.map((team, index) => (
