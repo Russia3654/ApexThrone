@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Public\Core\Router;
 use App\Public\Core\Config;
+use App\Public\Core\Router;
 use App\Public\Core\Response;
 use App\Public\Core\ErrorHandler;
 use App\Public\Core\OriginCheck;
@@ -19,7 +19,29 @@ use App\Private\Controllers\User\TeamsController;
 use App\Private\Controllers\User\InvitationsController;
 use App\Private\Controllers\User\TournamentRegistrationsController;
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+// require dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Config.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Database.php';
+require_once dirname(__DIR__) . '/src/Public/Core/ErrorHandler.php';
+require_once dirname(__DIR__) . '/src/Public/Core/OriginCheck.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Password.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Response.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Router.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Session.php';
+require_once dirname(__DIR__) . '/src/Private/Core/AdminGuard.php';
+require_once dirname(__DIR__) . '/src/Private/Core/TeamMembers.php';
+require_once dirname(__DIR__) . '/src/Private/Core/UserGuard.php';
+require_once dirname(__DIR__) . '/src/Public/Controllers/HealthController.php';
+require_once dirname(__DIR__) . '/src/Public/Controllers/PublicController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/Admin/AdminAuthController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/Admin/PagesController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/Admin/SubjectsController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/Admin/TournamentsController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/Admin/AdminTeamsController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/User/UserAuthController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/User/TeamsController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/User/InvitationsController.php';
+require_once dirname(__DIR__) . '/src/Private/Controllers/User/TournamentRegistrationsController.php';
 
 ErrorHandler::register();
 $config = new Config(dirname(__DIR__) . '/config/config.php');
