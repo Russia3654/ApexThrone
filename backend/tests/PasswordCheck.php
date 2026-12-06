@@ -1,15 +1,16 @@
 <?php
 
-// Checks for App\Core\Password.
+// Checks for App\Public\Core\Password.
 // Run from the project root: php backend/tests/PasswordCheck.php
-// Needs backend/vendor/autoload.php (run "composer install" in backend/ once).
+// No setup needed: the two class files are loaded below.
 
 declare(strict_types=1);
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Config.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Password.php';
 
-use App\Core\Config;
-use App\Core\Password;
+use App\Public\Core\Config;
+use App\Public\Core\Password;
 
 $failures = 0;
 $tempFiles = [];

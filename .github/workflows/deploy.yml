@@ -60,7 +60,7 @@ jobs:
 
       # CI=false makes the build behave like `srv deploy` on the PC
       # (react-scripts turns warnings into errors when CI is true).
-      # The php build (for example composer install) runs on the runner, which has php and composer installed.
+      # A component may have a build command; the php component has none (classes are loaded with require_once).
       - name: Build and package
         env:
           CI: "false"
@@ -109,7 +109,7 @@ jobs:
                 ( export_env "$c"; cd "$p"; if [ -n "$build" ]; then bash -c "$build"; fi; test -f public/index.php )
                 mkdir -p "$stage/php"
                 # only these folders go up; config/ never does (the server provides config.php)
-                for d in public private src vendor; do
+                for d in public src; do
                   if [ -d "$p/$d" ]; then cp -a "$p/$d" "$stage/php/$d"; fi
                 done
               fi

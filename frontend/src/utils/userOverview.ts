@@ -1,5 +1,6 @@
 import { MyTeam } from '../types/teams';
 import { MyRegistration, TournamentSummary } from '../types/tournaments';
+import { localDate } from './localDate';
 
 export type OnboardingStep = { label: string; done: boolean };
 
@@ -20,19 +21,12 @@ export function progressPercent(steps: OnboardingStep[]): number {
   return Math.round((steps.filter((step) => step.done).length / steps.length) * 100);
 }
 
-// "YYYY-MM-DD" of today in local time, to compare with start dates as plain text.
-function today(now: Date): string {
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
 // The registration that starts soonest, today included; null when none is ahead.
 export function nextRegistration(
   registrations: MyRegistration[],
   now: Date = new Date(),
 ): MyRegistration | null {
-  const limit = today(now);
+  const limit = localDate(now);
   const ahead = registrations
     .filter((row) => row.start_date >= limit)
     .sort((a, b) => a.start_date.localeCompare(b.start_date));

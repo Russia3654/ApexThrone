@@ -1,18 +1,19 @@
 <?php
 
-// Checks for App\Core\Session.
+// Checks for App\Public\Core\Session.
 // Run from the project root: php backend/tests/SessionCheck.php
-// Needs backend/vendor/autoload.php (run "composer install" in backend/ once).
+// No setup needed: the two class files are loaded below.
 
 declare(strict_types=1);
 
 // Buffer all output, so PHP does not count the test's own echo as "headers already sent".
 ob_start();
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Config.php';
+require_once dirname(__DIR__) . '/src/Public/Core/Session.php';
 
-use App\Core\Config;
-use App\Core\Session;
+use App\Public\Core\Config;
+use App\Public\Core\Session;
 
 $failures = 0;
 $tempFiles = [];

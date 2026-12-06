@@ -30,11 +30,7 @@ export default function CredentialsForm({
 
   return (
     <AuthShell>
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="flex w-full max-w-sm flex-col gap-4"
-      >
+      <form onSubmit={handleSubmit} noValidate className="flex w-full max-w-sm flex-col gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold uppercase tracking-widest">
             {start && `${start} `}

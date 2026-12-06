@@ -2,7 +2,7 @@
   "name": "apexthrone",
   "host": "apexthrone.test",
   "components": [
-    { "type": "php", "path": "backend", "build": "composer install --no-dev --optimize-autoloader" },
+    { "type": "php", "path": "backend" },
     { "type": "static", "path": "frontend", "build": "npm run build", "output": "build", "env": { "GENERATE_SOURCEMAP": "false" } }
   ]
 }

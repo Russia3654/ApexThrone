@@ -1,6 +1,7 @@
 import { TournamentState } from '../../../hooks/useTournament';
 import { formatDate } from '../../../utils/formatDate';
 import { gameBanner } from '../../../utils/gameBanner';
+import { isPastDate } from '../../../utils/localDate';
 import { splitAccent } from '../../../utils/splitAccent';
 import StateMessage from '../Content/StateMessage';
 import ParticipantList from './ParticipantList';
@@ -26,6 +27,7 @@ export default function TournamentDetails({ state }: { state: TournamentState })
 
   const { tournament } = state;
   const [start, accent] = splitAccent(tournament.name);
+  const finished = isPastDate(tournament.start_date);
 
   return (
     <article className="flex flex-col gap-6">
@@ -39,7 +41,11 @@ export default function TournamentDetails({ state }: { state: TournamentState })
           aria-hidden
         />
         <div className="relative">
-          <SlotsChip registered={tournament.registered_count} max={tournament.max_teams} />
+          <SlotsChip
+            registered={tournament.registered_count}
+            max={tournament.max_teams}
+            finished={finished}
+          />
         </div>
         <h1 className="relative font-display text-3xl font-bold uppercase tracking-wider">
           {start && `${start} `}
@@ -60,7 +66,7 @@ export default function TournamentDetails({ state }: { state: TournamentState })
           <p className="whitespace-pre-line text-ink-muted">{tournament.description}</p>
         </section>
       )}
-      <ParticipantList teams={tournament.teams} max={tournament.max_teams} />
+      <ParticipantList teams={tournament.teams} max={tournament.max_teams} finished={finished} />
     </article>
   );
 }
