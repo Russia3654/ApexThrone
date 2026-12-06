@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { useTournament } from '../../hooks/useTournament';
+import { useTournaments } from '../../hooks/useTournaments';
 import { useUserAuth } from '../../hooks/useUserAuth';
 import { PublicTournament } from '../../types/tournaments';
 import TournamentPage from './TournamentPage';
@@ -15,6 +16,7 @@ jest.mock('react-router-dom', () => {
   };
 });
 jest.mock('../../hooks/useTournament');
+jest.mock('../../hooks/useTournaments');
 jest.mock('../../hooks/useUserAuth');
 // the registration box has its own tests; here only its presence matters
 jest.mock('./TournamentRegistration', () => () => <p>registration box</p>);
@@ -32,6 +34,27 @@ const tournament: PublicTournament = {
 };
 
 function show(startDate: string, auth: 'authenticated' | 'anonymous') {
+  (useTournaments as jest.Mock).mockReturnValue({
+    status: 'ready',
+    tournaments: [
+      {
+        id: 4,
+        name: 'Spring Cup',
+        game_name: 'Valorant',
+        start_date: startDate,
+        max_teams: 8,
+        registered_count: 1,
+      },
+      {
+        id: 9,
+        name: 'Winter Cup',
+        game_name: 'Valorant',
+        start_date: '2031-02-01',
+        max_teams: 8,
+        registered_count: 0,
+      },
+    ],
+  });
   (useTournament as jest.Mock).mockReturnValue({
     status: 'ready',
     tournament: { ...tournament, start_date: startDate },
@@ -70,4 +93,21 @@ test('a tournament that is over has no registration box for a signed-in user', (
 
   expect(screen.queryByText('registration box')).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1, name: 'Spring Cup' })).toBeInTheDocument();
+});
+
+test('an upcoming tournament has a countdown and suggests another tournament', () => {
+  show('2031-01-05', 'anonymous');
+
+  expect(screen.getByRole('timer')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Winter Cup/ })).toHaveAttribute(
+    'href',
+    '/tournaments/9',
+  );
+});
+
+test('a tournament that is over has neither countdown nor suggestions', () => {
+  show('2020-01-05', 'anonymous');
+
+  expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'More tournaments' })).not.toBeInTheDocument();
 });
