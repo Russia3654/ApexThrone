@@ -1,7 +1,7 @@
 # Art assets (hand-written SVG, no external fonts or images)
 
 Colours: bg `#0A0B10`, gold `#E8B84A`, crimson `#E63946`, cyan `#3DD9EB`.
-Nothing here is wired into components yet. No credits needed: all drawn from scratch, no game logos or screenshots.
+No credits needed: all drawn from scratch, no game logos or screenshots.
 
 | File                           | Size    | Use                                                                                                 |
 | ------------------------------ | ------- | --------------------------------------------------------------------------------------------------- |
@@ -13,21 +13,19 @@ Nothing here is wired into components yet. No credits needed: all drawn from scr
 | `banner-neutral.svg`           | ~1.4 KB | Fallback when the game has no banner                                                                |
 | `hero-bg-v2.svg`               | ~2.6 KB | Drop-in replacement for `assets/hero-bg.svg` (same 1600x900 viewBox); also usable as About backdrop |
 | `logo-128.png`                 | 18 KB   | Navbar logo (shown at 64 px, so 2x for sharp screens)                                               |
-| `logo-192.png`                 | 35 KB   | Larger uses (footer, login card); also replaces `public/logo192.png`                                |
-| `icon-512.png`                 | 201 KB  | Replaces `public/logo512.png` (React atom today)                                                    |
 | `favicon.ico`                  | 4 KB    | Replaces `public/favicon.ico` (48 px)                                                               |
 
 All banners are 1200x600 (2:1). Content sits on the right, bottom fades to dark so card text stays readable.
 
 ## Usage list
 
-| File                 | Where                                                   | Suggested classes                                                                         |
-| -------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `banner-<game>.svg`  | Tournament card top                                     | `<img className="aspect-[2/1] w-full object-cover" alt="" />`                             |
-| `banner-<game>.svg`  | Tournament detail header                                | `<img className="cut-corners aspect-[2/1] w-full object-cover md:aspect-[3/1]" alt="" />` |
-| `banner-neutral.svg` | Fallback when no game match                             | same classes                                                                              |
-| `hero-bg-v2.svg`     | `Hero.tsx` import (swap the path) and About page header | keep `absolute inset-0 bg-cover bg-center`                                                |
-| `logo-128.png`       | `PublicNavbar.tsx` instead of `ApexThrone.png`          | keep `h-16 w-auto`                                                                        |
+| File                 | Where                                                     | Suggested classes                                                                         |
+| -------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `banner-<game>.svg`  | Tournament card top                                       | `<img className="aspect-[2/1] w-full object-cover" alt="" />`                             |
+| `banner-<game>.svg`  | Tournament detail header                                  | `<img className="cut-corners aspect-[2/1] w-full object-cover md:aspect-[3/1]" alt="" />` |
+| `banner-neutral.svg` | Fallback when no game match                               | same classes                                                                              |
+| `hero-bg-v2.svg`     | Page background of the whole site (`body` in `index.css`) |
+| `logo-128.png`       | `PublicNavbar.tsx` instead of `ApexThrone.png`            | keep `h-16 w-auto`                                                                        |
 
 Game name -> banner map: put it next to `gameAccents.ts`, same keys; unknown name -> neutral.
 
@@ -35,7 +33,7 @@ Game name -> banner map: put it next to `gameAccents.ts`, same keys; unknown nam
 
 Original `ApexThrone.png`: 500x500 RGBA, 232 KB, shown at 64 px. Wasteful (~12x more pixels than needed).
 
-- Done: resized copies above (128 px = -92%, 192 px = -85%).
+- Done: resized copies above (128 px = -92%).
 - Better still (optional): convert to WebP at 128 px with `cwebp -q 85` or squoosh.app, ~6-8 KB; keep PNG as fallback only if old browsers matter (they don't here).
 - Not done: SVG. The lion is a complex illustration; a clean hand-trace is not realistic and an auto-trace would be heavy and ugly. Ask whoever made the logo for the vector original.
 - Do not delete `ApexThrone.png` until the code uses the new file.
